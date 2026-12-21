@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auxilium · Interior Design Course</title>
+<meta name="description" content="Auxilium School of Interior Design, Egmore, Chennai. Learn interior design online in English, Tamil or Hindi.">
+<meta name="theme-color" content="#1C1410">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F4EE;--ink:#1C1915;--muted:#7A726A;--line:#E6DDD2;--dark:#1C1410;--gold:#E9C58F;--acc:#EA6A2A;--acc2:#C9531A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Tamil","Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ta] body{font-family:"Noto Sans Tamil",Inter,system-ui,sans-serif}
+html[lang=hi] body{font-family:"Noto Sans Devanagari",Inter,system-ui,sans-serif}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 0%,#4a2e1c 0%,#24170f 45%,#140e0a 100%);color:#F4EDE3;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px}
+@media(min-width:900px){.hero{min-height:100vh;padding:56px}}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .k{position:relative;font:600 11px/1 Inter,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.hero h2{position:relative;font:italic 500 clamp(28px,4.2vw,48px)/1.08 "Cormorant Garamond",serif;margin-top:10px}
+.hero p{position:relative;color:#CDBFAF;margin-top:10px;max-width:420px;font-size:15px}
+.side{display:flex;flex-direction:column;padding:22px 22px 28px;max-width:520px;width:100%;margin:0 auto}
+@media(min-width:900px){.side{justify-content:center;padding:56px}}
+.top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}.top>div:nth-child(2){flex:1 1 auto;white-space:nowrap}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#2a1d14,#120c08);color:var(--gold);display:grid;place-items:center;font:600 24px "Cormorant Garamond",serif;flex:none}
+.top b{display:block;font-weight:600;font-size:15px}.top small{color:var(--muted);font-size:13px}
+.langs{margin-left:auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;font:inherit;font-size:13px;padding:7px 11px;border-radius:999px;color:var(--ink);cursor:pointer;min-height:34px}
+.langs button[aria-pressed=true]{background:var(--dark);color:#fff}
+.card{margin-top:28px}
+h1{font:600 clamp(30px,6vw,40px)/1.1 "Cormorant Garamond",serif;letter-spacing:-.01em}
+html[lang=ta] h1,html[lang=hi] h1{font-family:inherit;font-weight:600;font-size:clamp(24px,5vw,30px);line-height:1.3}
+.sub{color:var(--muted);margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
+.phone{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.phone:focus-within,.otp input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #ea6a2a22}
+.phone span{padding:0 4px 0 16px;color:var(--muted);font-weight:500}
+.phone input{flex:1;border:0;outline:0;font:500 18px Inter,sans-serif;padding:15px 14px 15px 6px;background:none;letter-spacing:.04em;min-width:0}
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.otp input{width:100%;text-align:center;font:600 22px Inter,sans-serif;padding:13px 0;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--dark);color:#fff;font:600 16px inherit;font-family:inherit;padding:16px;cursor:pointer;min-height:52px}
+.btn[disabled]{opacity:.55;cursor:default}
+.link{background:none;border:0;color:var(--acc2);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.err{color:#B3261E;font-size:14px;margin-top:10px;min-height:20px}
+.demo{margin-top:14px;background:#FFF1E8;color:#8a3d12;border-radius:12px;padding:10px 14px;font-size:14px}
+.foot{color:var(--muted);font-size:12.5px;margin-top:28px}
+.spin{width:18px;height:18px;border:2.5px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.load{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;z-index:9}
+.load.on{display:flex}
+.bar{width:min(280px,80vw);height:6px;background:#EADFD3;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="login" hidden>
+  <div class="hero">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9C58F" stroke-width="1"><path d="M0 0L170 90H430L600 0M170 90V280M430 90V280M0 400L170 280H430L600 400M170 280H430"/><path d="M240 120H360V200H240ZM300 120V200M240 160H360" stroke-opacity=".8"/><path d="M500 40V95M485 110L500 95L515 110Z"/><path d="M250 300H350V318H250Z" stroke-opacity=".7"/></svg>
+    <div class="k">AUXILIUM DIPLOMA</div>
+    <h2 data-t="tag">Spaces that feel like home.</h2>
+    <p data-t="pitch">Learn interior design step by step — lessons, drawings, 3D rooms and practice, in English, தமிழ் or हिन्दी.</p>
+  </div>
+  <div class="side">
+    <div class="top"><div class="logo">A</div><div><b>Auxilium</b><small data-t="school">School of Interior Design</small></div>
+      <div class="langs" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ta">தமிழ்</button><button data-l="hi">हिन्दी</button></div></div>
+    <form class="card" id="s1" novalidate>
+      <h1 data-t="t1">Log in to start learning</h1>
+      <p class="sub" data-t="s1">Use your mobile number. We'll send you a 6-digit code.</p>
+      <label for="ph" data-t="ph">Mobile number</label>
+      <div class="phone"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210"></div>
+      <p class="err" id="e1" role="alert"></p>
+      <button class="btn" id="b1" type="submit"><span data-t="send">Send code</span></button>
+    </form>
+    <form class="card hide" id="s2" novalidate>
+      <h1 data-t="t2">Enter the code</h1>
+      <p class="sub" id="sent"></p>
+      <label data-t="code">6-digit code</label>
+      <div class="otp" id="otp"></div>
+      <p class="demo" id="demo" hidden data-t="demo">Demo: the code is 123456</p>
+      <p class="err" id="e2" role="alert"></p>
+      <button class="btn" id="b2" type="submit"><span data-t="go">Log in</span></button>
+      <div class="row"><button class="link" type="button" id="chg" data-t="chg">Change number</button><button class="link" type="button" id="rs" data-t="rs">Resend code</button></div>
+    </form>
+    <p class="foot" data-t="foot">Auxilium School of Interior Design · Egmore, Chennai · since 1989</p>
+  </div>
+</div>
+<div class="load" id="load"><div class="logo">A</div><p id="lt" data-t="open">Opening your course…</p><div class="bar"><i id="pb"></i></div><button class="btn hide" id="retry" style="max-width:240px" data-t="retry">Try again</button></div>
+<script>
+{
+const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
+const VER = "8810492daf", PARTS = 3, TOTAL = 7893077;
+const AK = "auxilium.auth.v1", LK = "auxilium.lang.v1", PK = "auxilium.profile.v1";
+const T = {
+ en:{},
+ ta:{tag:"வீடு போல் உணரும் இடங்கள்.",pitch:"உள்ளரங்க வடிவமைப்பை படிப்படியாகக் கற்றுக்கொள்ளுங்கள் — பாடங்கள், வரைபடங்கள், 3D அறைகள், பயிற்சி — English, தமிழ் அல்லது हिन्दी யில்.",school:"உள்ளரங்க வடிவமைப்புப் பள்ளி",t1:"கற்கத் தொடங்க உள்நுழையவும்",s1:"உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள். 6 இலக்க குறியீட்டை அனுப்புவோம்.",ph:"மொபைல் எண்",send:"குறியீட்டை அனுப்பு",t2:"குறியீட்டை உள்ளிடவும்",code:"6 இலக்க குறியீடு",demo:"டெமோ: குறியீடு 123456",go:"உள்நுழை",chg:"எண்ணை மாற்று",rs:"மீண்டும் அனுப்பு",foot:"ஆக்சிலியம் உள்ளரங்க வடிவமைப்புப் பள்ளி · எழும்பூர், சென்னை · 1989 முதல்",open:"உங்கள் பாடநெறி திறக்கிறது…",retry:"மீண்டும் முயற்சி",sent:"+91 {p} க்கு அனுப்பப்பட்டது",
+  bad_phone:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.",bad_code:"குறியீடு தவறு. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",expired:"குறியீடு காலாவதியானது. மீண்டும் அனுப்பு என்பதைத் தட்டவும்.",too_many:"பல முறை தவறு. சில நிமிடங்கள் கழித்து புதிய குறியீட்டைப் பெறவும்.",wait:"புதிய குறியீட்டுக்கு சில வினாடிகள் காத்திருக்கவும்.",offline:"இணைய இணைப்பு இல்லை. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",fail:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",loadfail:"பாடநெறியைத் திறக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."},
+ hi:{tag:"ऐसी जगहें जो घर जैसी लगें।",pitch:"इंटीरियर डिज़ाइन कदम-दर-कदम सीखें — पाठ, ड्रॉइंग, 3D कमरे और अभ्यास — English, தமிழ் या हिन्दी में।",school:"स्कूल ऑफ़ इंटीरियर डिज़ाइन",t1:"पढ़ाई शुरू करने के लिए लॉग इन करें",s1:"अपना मोबाइल नंबर डालें। हम आपको 6 अंकों का कोड भेजेंगे।",ph:"मोबाइल नंबर",send:"कोड भेजें",t2:"कोड डालें",code:"6 अंकों का कोड",demo:"डेमो: कोड 123456 है",go:"लॉग इन करें",chg:"नंबर बदलें",rs:"कोड फिर भेजें",foot:"ऑक्सिलियम स्कूल ऑफ़ इंटीरियर डिज़ाइन · एग्मोर, चेन्नई · 1989 से",open:"आपका कोर्स खुल रहा है…",retry:"फिर कोशिश करें",sent:"+91 {p} पर भेजा गया",
+  bad_phone:"सही 10 अंकों का मोबाइल नंबर डालें।",bad_code:"कोड गलत है। जाँचकर फिर से कोशिश करें।",expired:"कोड की समय-सीमा खत्म हो गई। 'कोड फिर भेजें' दबाएँ।",too_many:"बहुत बार गलत कोड। कुछ मिनट बाद नया कोड लें।",wait:"नया कोड माँगने से पहले कुछ सेकंड रुकें।",offline:"आप ऑफ़लाइन हैं। इंटरनेट जाँचकर फिर कोशिश करें।",fail:"कुछ गड़बड़ हो गई। फिर से कोशिश करें।",loadfail:"कोर्स नहीं खुल पाया। इंटरनेट जाँचकर फिर कोशिश करें।"}
+};
+const EN = {sent:"Sent to +91 {p}",bad_phone:"Enter a valid 10-digit mobile number.",bad_code:"That code is not right. Please check and try again.",expired:"This code has expired. Tap Resend code.",too_many:"Too many wrong tries. Please wait a few minutes and get a new code.",wait:"Please wait a few seconds before asking for a new code.",offline:"You're offline. Check your internet and try again.",fail:"Something went wrong. Please try again.",loadfail:"The course couldn't open. Check your internet and try again."};
+const $ = (i) => document.getElementById(i);
+const ls = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} } };
+let lang = ls.get(LK); lang = lang === "ta" || lang === "hi" ? lang : "en";
+const enText = {}; document.querySelectorAll("[data-t]").forEach((e) => { enText[e.dataset.t] = e.textContent; });
+const tr = (k) => (T[lang][k] || EN[k] || enText[k] || k);
+function setLang(l){ lang = l; ls.set(LK, l); document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = tr(e.dataset.t); });
+  document.querySelectorAll("[data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (phone) $("sent").textContent = tr("sent").replace("{p}", fmt(phone)); }
+document.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => setLang(b.dataset.l));
+const fmt = (p) => p.slice(0,5) + " " + p.slice(5);
+const clean = (v) => { let d = String(v).replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d[0] === "0") d = d.slice(1); return d; };
+
+async function api(action, data, ms){
+  if (navigator.onLine === false) throw Object.assign(new Error("offline"), { code: "offline" });
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 20000);
+  try { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ action }, data)), signal: c.signal });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || j.error) throw Object.assign(new Error("x"), { code: (j && j.error) || "fail", status: r.status });
+    return j;
+  } catch (e) { if (!e.code) e.code = e.name === "AbortError" ? "offline" : "offline"; throw e; } finally { clearTimeout(t); }
+}
+const errMsg = (e) => tr({ no_code: "expired" }[e.code] || (EN[e.code] ? e.code : "fail"));
+
+/* replace this browser's course data with the saved copy from the server */
+function restore(data, uid){
+  const keep = {}; [AK, LK].forEach((k) => { const v = ls.get(k); if (v != null) keep[k] = v; });
+  const ks = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("auxilium.") === 0) ks.push(k); } } catch (e) {}
+  ks.forEach((k) => { if (!(k in keep)) ls.del(k); });
+  Object.keys(data || {}).forEach((k) => { if (k.indexOf("auxilium.") === 0 && k !== AK && typeof data[k] === "string") ls.set(k, data[k]); });
+  if (keep[LK] && !(data && data[LK])) ls.set(LK, keep[LK]);
+  pinDevice(uid);
+}
+function pinDevice(uid){ let p = {}; try { p = JSON.parse(ls.get(PK) || "{}") || {}; } catch (e) {} if (p.device !== uid) { p.device = uid; ls.set(PK, JSON.stringify(p)); } }
+
+/* ---- login steps ---- */
+let phone = "";
+const boxes = [];
+for (let i = 0; i < 6; i++) { const x = document.createElement("input"); x.type = "tel"; x.inputMode = "numeric"; x.maxLength = 6; x.autocomplete = i ? "off" : "one-time-code"; x.setAttribute("aria-label", "Digit " + (i + 1)); $("otp").appendChild(x); boxes.push(x); }
+boxes.forEach((x, i) => {
+  x.addEventListener("input", () => { const d = x.value.replace(/\D/g, ""); if (d.length > 1) { d.slice(0, 6 - i).split("").forEach((c, j) => boxes[i + j].value = c); const n = Math.min(5, i + d.length); boxes[n].focus(); } else { x.value = d; if (d && i < 5) boxes[i + 1].focus(); } if (code().length === 6) $("s2").requestSubmit(); });
+  x.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !x.value && i) { boxes[i - 1].value = ""; boxes[i - 1].focus(); } });
+});
+const code = () => boxes.map((b) => b.value).join("");
+function busy(b, on){ b.disabled = on; const s = b.querySelector(".spin"); if (on && !s) b.insertAdjacentHTML("afterbegin", '<i class="spin"></i>'); if (!on && s) s.remove(); }
+
+$("s1").onsubmit = async (e) => { e.preventDefault(); const p = clean($("ph").value); $("e1").textContent = "";
+  if (!/^[6-9]\d{9}$/.test(p)) { $("e1").textContent = tr("bad_phone"); $("ph").focus(); return; }
+  busy($("b1"), true);
+  try { const r = await api("otp_send", { phone: p }); phone = p; $("sent").textContent = tr("sent").replace("{p}", fmt(p)); $("demo").hidden = !r.demo;
+    $("s1").classList.add("hide"); $("s2").classList.remove("hide"); boxes.forEach((b) => b.value = ""); $("e2").textContent = ""; boxes[0].focus(); }
+  catch (er) { if (er.code === "wait" && phone === p) { $("s1").classList.add("hide"); $("s2").classList.remove("hide"); boxes[0].focus(); } else $("e1").textContent = errMsg(er); }
+  finally { busy($("b1"), false); } };
+$("s2").onsubmit = async (e) => { e.preventDefault(); if ($("b2").disabled) return; $("e2").textContent = "";
+  if (code().length !== 6) { $("e2").textContent = tr("bad_code"); return; }
+  busy($("b2"), true);
+  try { const r = await api("otp_verify", { phone, code: code() });
+    ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, at: r.data_at || "" }));
+    restore(r.data || {}, r.uid);
+    openApp(); }
+  catch (er) { $("e2").textContent = errMsg(er); boxes.forEach((b) => b.value = ""); boxes[0].focus(); }
+  finally { busy($("b2"), false); } };
+$("chg").onclick = () => { $("s2").classList.add("hide"); $("s1").classList.remove("hide"); $("ph").focus(); };
+$("rs").onclick = async () => { $("e2").textContent = ""; try { await api("otp_send", { phone }); boxes.forEach((b) => b.value = ""); boxes[0].focus(); } catch (er) { $("e2").textContent = errMsg(er); } };
+
+/* ---- open the course ---- */
+async function openApp(){
+  $("login").hidden = true; $("load").classList.add("on"); $("retry").classList.add("hide"); $("lt").textContent = tr("open");
+  let got = 0; const parts = [];
+  try {
+    for (let i = 1; i <= PARTS; i++) {
+      const r = await fetch("app-" + VER + "-" + i + ".txt"); if (!r.ok) throw new Error("http " + r.status);
+      if (r.body && r.body.getReader) { const rd = r.body.getReader(), dec = new TextDecoder(); let s = "";
+        for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; s += dec.decode(value, { stream: true }); $("pb").style.width = Math.min(98, got / TOTAL * 100) + "%"; }
+        parts.push(s + dec.decode()); }
+      else { parts.push(await r.text()); $("pb").style.width = (i / PARTS * 100) + "%"; }
+    }
+  } catch (e) { $("lt").textContent = tr("loadfail"); $("retry").classList.remove("hide"); return; }
+  $("pb").style.width = "100%";
+  document.open(); document.write(parts.join("")); document.close();
+}
+$("retry").onclick = openApp;
+
+/* ---- start ---- */
+setLang(lang);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+(async () => {
+  let a = null; try { a = JSON.parse(ls.get(AK) || "null"); } catch (e) {}
+  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); $("login").hidden = false; return; }
+  try { const r = await api("sync_load", { uid: a.uid, token: a.token }, 6000);
+    if (r.data && r.data_at && r.data_at > (a.at || "")) { restore(r.data, a.uid); a.at = r.data_at; ls.set(AK, JSON.stringify(a)); } }
+  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); $("login").hidden = false; return; } }
+  pinDevice(a.uid); openApp();
+})();
+}
+</script>
+</body>
+</html>
