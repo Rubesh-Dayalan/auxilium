@@ -162,7 +162,7 @@ try { if (!sessionStorage.getItem("aux_seen")) { sessionStorage.setItem("aux_see
 $("waq").addEventListener("click", () => track("wa_click", { from: "login" }));
 
 /* ---- Google sign-in ---- */
-const GCID = "__GCID__";
+const GCID = "272085409471-u1co4rksrt85bu52t2p9l395v8u60utc.apps.googleusercontent.com";
 function signedIn(r){
   ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, email: r.email || "", at: r.data_at || "" }));
   restore(r.data || {}, r.uid); openApp(); }
