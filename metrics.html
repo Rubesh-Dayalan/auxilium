@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Auxilium · Metrics</title>
+<style>body{margin:0;background:#F8F4EE;color:#1C1915;font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:24px 18px}
+h1{font:600 28px Georgia,serif;margin:0 0 4px}.m{color:#7A726A;margin:0 0 18px}form{display:flex;gap:8px;margin-bottom:18px}input{flex:1;padding:12px 14px;border:1.5px solid #E6DDD2;border-radius:12px;font:inherit}
+button{padding:12px 18px;border:0;border-radius:12px;background:#1C1410;color:#fff;font:600 15px inherit;cursor:pointer}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.c{background:#fff;border:1px solid #E6DDD2;border-radius:16px;padding:14px 16px}.c b{display:block;font-size:30px;line-height:1.1}.c span{color:#7A726A;font-size:13px}.c small{display:block;color:#7A726A;font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;border-radius:16px;overflow:hidden;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid #F0E9E0;text-align:right}th:first-child,td:first-child{text-align:left}.err{color:#B3261E}</style></head>
+<body><main><h1>Auxilium metrics</h1><p class="m">Website visits, sign-ups and WhatsApp taps. Ad views are in Meta Ads Manager / YouTube Studio.</p>
+<form id="f"><input id="pin" type="password" placeholder="Admin PIN" autocomplete="current-password"><button>Show</button></form><p class="err" id="e"></p><div id="out"></div></main>
+<script>
+const API="https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
+const L={visit:"Website visits",signup_phone:"Sign-ups (phone)",signup_google:"Sign-ups (Google)",login:"Logins (phone)",login_google:"Logins (Google)",wa_click:"WhatsApp taps",offer_view:"Offer viewed",enrol_click:"Join course taps",install_click:"Add to home screen",video_click:"Video taps"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const pin=document.getElementById("pin").value.trim();document.getElementById("e").textContent="";
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"metrics",pin})});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);render(j.metrics||j.data||j);}
+ catch(er){document.getElementById("e").textContent="Could not load: "+er.message;}};
+function render(m){const o=document.getElementById("out");const ev=m.events||m.ev||{};const u=m.users||{};const uv=m.visitors||{};
+ let h='<div class="g">';
+ h+=`<div class="c"><b>${esc(u.total??"–")}</b><span>Total students signed up</span><small>Phone ${esc(u.phone??"–")} · Google ${esc(u.google??"–")}</small></div>`;
+ h+=`<div class="c"><b>${esc(uv.today??"–")}</b><span>Unique visitors today</span><small>7 days ${esc(uv.d7??uv.week??"–")} · all ${esc(uv.all??"–")}</small></div>`;
+ for(const k of Object.keys(L)){const x=ev[k];if(!x)continue;h+=`<div class="c"><b>${esc(x.today??0)}</b><span>${L[k]} today</span><small>7 days ${esc(x.d7??x.week??0)} · all ${esc(x.all??0)}</small></div>`;}
+ h+='</div>';const s=m.series;if(s&&s.days&&s.events){const ks=Object.keys(L).filter(k=>s.events[k]);const idx=s.days.map((d,i)=>i).reverse();
+ h+='<table><tr><th>Day</th>'+ks.map(k=>`<th>${L[k]}</th>`).join("")+'</tr>'+idx.map(i=>'<tr><td>'+esc(s.days[i])+'</td>'+ks.map(k=>`<td>${esc(s.events[k][i]??0)}</td>`).join("")+'</tr>').join("")+'</table>';}
+ o.innerHTML=h;}
+</script></body></html>

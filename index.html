@@ -60,6 +60,10 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 .load.on{display:flex}
 .bar{width:min(280px,80vw);height:6px;background:#EADFD3;border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:22px 0 4px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.gwrap{display:flex;justify-content:center;min-height:44px;margin-top:12px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;border-radius:14px;background:#1F6B47;color:#fff;text-decoration:none;font-weight:600;padding:14px;font-size:15px}
+.wa svg{width:20px;height:20px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -93,6 +97,9 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
       <button class="btn" id="b2" type="submit"><span data-t="go">Log in</span></button>
       <div class="row"><button class="link" type="button" id="chg" data-t="chg">Change number</button><button class="link" type="button" id="rs" data-t="rs">Resend code</button></div>
     </form>
+    <div id="gsec"><div class="or"><span data-t="or">or</span></div>
+      <div class="gwrap" id="gbtn"></div><p class="err" id="eg" role="alert"></p></div>
+    <a class="wa" id="waq" href="https://wa.me/919962998698?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg><span data-t="waq">Ask on WhatsApp</span></a>
     <p class="foot" data-t="foot">Auxilium School of Interior Design · Egmore, Chennai · since 1989</p>
   </div>
 </div>
@@ -100,16 +107,16 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 <script>
 {
 const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
-const VER = "13b70bedc5", PARTS = 3, TOTAL = 7894540;
+const VER = "a6c90ee687", PARTS = 3, TOTAL = 7895663;
 const AK = "auxilium.auth.v1", LK = "auxilium.lang.v1", PK = "auxilium.profile.v1";
 const T = {
  en:{},
- ta:{tag:"வீடு போல் உணரும் இடங்கள்.",pitch:"உள்ளரங்க வடிவமைப்பை படிப்படியாகக் கற்றுக்கொள்ளுங்கள் — பாடங்கள், வரைபடங்கள், 3D அறைகள், பயிற்சி — English, தமிழ் அல்லது हिन्दी யில்.",school:"உள்ளரங்க வடிவமைப்புப் பள்ளி",t1:"கற்கத் தொடங்க உள்நுழையவும்",s1:"உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள். 6 இலக்க குறியீட்டை அனுப்புவோம்.",ph:"மொபைல் எண்",send:"குறியீட்டை அனுப்பு",t2:"குறியீட்டை உள்ளிடவும்",code:"6 இலக்க குறியீடு",demo:"டெமோ: குறியீடு 123456",go:"உள்நுழை",chg:"எண்ணை மாற்று",rs:"மீண்டும் அனுப்பு",foot:"ஆக்சிலியம் உள்ளரங்க வடிவமைப்புப் பள்ளி · எழும்பூர், சென்னை · 1989 முதல்",open:"உங்கள் பாடநெறி திறக்கிறது…",retry:"மீண்டும் முயற்சி",sent:"+91 {p} க்கு அனுப்பப்பட்டது",
+ ta:{or:"அல்லது",waq:"WhatsApp-இல் கேளுங்கள்",g_fail:"Google உள்நுழைவு வேலை செய்யவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது மொபைல் எண்ணைப் பயன்படுத்தவும்.",tag:"வீடு போல் உணரும் இடங்கள்.",pitch:"உள்ளரங்க வடிவமைப்பை படிப்படியாகக் கற்றுக்கொள்ளுங்கள் — பாடங்கள், வரைபடங்கள், 3D அறைகள், பயிற்சி — English, தமிழ் அல்லது हिन्दी யில்.",school:"உள்ளரங்க வடிவமைப்புப் பள்ளி",t1:"கற்கத் தொடங்க உள்நுழையவும்",s1:"உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள். 6 இலக்க குறியீட்டை அனுப்புவோம்.",ph:"மொபைல் எண்",send:"குறியீட்டை அனுப்பு",t2:"குறியீட்டை உள்ளிடவும்",code:"6 இலக்க குறியீடு",demo:"டெமோ: குறியீடு 123456",go:"உள்நுழை",chg:"எண்ணை மாற்று",rs:"மீண்டும் அனுப்பு",foot:"ஆக்சிலியம் உள்ளரங்க வடிவமைப்புப் பள்ளி · எழும்பூர், சென்னை · 1989 முதல்",open:"உங்கள் பாடநெறி திறக்கிறது…",retry:"மீண்டும் முயற்சி",sent:"+91 {p} க்கு அனுப்பப்பட்டது",
   bad_phone:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.",bad_code:"குறியீடு தவறு. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",expired:"குறியீடு காலாவதியானது. மீண்டும் அனுப்பு என்பதைத் தட்டவும்.",too_many:"பல முறை தவறு. சில நிமிடங்கள் கழித்து புதிய குறியீட்டைப் பெறவும்.",wait:"புதிய குறியீட்டுக்கு சில வினாடிகள் காத்திருக்கவும்.",offline:"இணைய இணைப்பு இல்லை. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",fail:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",loadfail:"பாடநெறியைத் திறக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."},
- hi:{tag:"ऐसी जगहें जो घर जैसी लगें।",pitch:"इंटीरियर डिज़ाइन कदम-दर-कदम सीखें — पाठ, ड्रॉइंग, 3D कमरे और अभ्यास — English, தமிழ் या हिन्दी में।",school:"स्कूल ऑफ़ इंटीरियर डिज़ाइन",t1:"पढ़ाई शुरू करने के लिए लॉग इन करें",s1:"अपना मोबाइल नंबर डालें। हम आपको 6 अंकों का कोड भेजेंगे।",ph:"मोबाइल नंबर",send:"कोड भेजें",t2:"कोड डालें",code:"6 अंकों का कोड",demo:"डेमो: कोड 123456 है",go:"लॉग इन करें",chg:"नंबर बदलें",rs:"कोड फिर भेजें",foot:"ऑक्सिलियम स्कूल ऑफ़ इंटीरियर डिज़ाइन · एग्मोर, चेन्नई · 1989 से",open:"आपका कोर्स खुल रहा है…",retry:"फिर कोशिश करें",sent:"+91 {p} पर भेजा गया",
+ hi:{or:"या",waq:"WhatsApp पर पूछें",g_fail:"Google साइन-इन नहीं हुआ। फिर से कोशिश करें या मोबाइल नंबर इस्तेमाल करें।",tag:"ऐसी जगहें जो घर जैसी लगें।",pitch:"इंटीरियर डिज़ाइन कदम-दर-कदम सीखें — पाठ, ड्रॉइंग, 3D कमरे और अभ्यास — English, தமிழ் या हिन्दी में।",school:"स्कूल ऑफ़ इंटीरियर डिज़ाइन",t1:"पढ़ाई शुरू करने के लिए लॉग इन करें",s1:"अपना मोबाइल नंबर डालें। हम आपको 6 अंकों का कोड भेजेंगे।",ph:"मोबाइल नंबर",send:"कोड भेजें",t2:"कोड डालें",code:"6 अंकों का कोड",demo:"डेमो: कोड 123456 है",go:"लॉग इन करें",chg:"नंबर बदलें",rs:"कोड फिर भेजें",foot:"ऑक्सिलियम स्कूल ऑफ़ इंटीरियर डिज़ाइन · एग्मोर, चेन्नई · 1989 से",open:"आपका कोर्स खुल रहा है…",retry:"फिर कोशिश करें",sent:"+91 {p} पर भेजा गया",
   bad_phone:"सही 10 अंकों का मोबाइल नंबर डालें।",bad_code:"कोड गलत है। जाँचकर फिर से कोशिश करें।",expired:"कोड की समय-सीमा खत्म हो गई। 'कोड फिर भेजें' दबाएँ।",too_many:"बहुत बार गलत कोड। कुछ मिनट बाद नया कोड लें।",wait:"नया कोड माँगने से पहले कुछ सेकंड रुकें।",offline:"आप ऑफ़लाइन हैं। इंटरनेट जाँचकर फिर कोशिश करें।",fail:"कुछ गड़बड़ हो गई। फिर से कोशिश करें।",loadfail:"कोर्स नहीं खुल पाया। इंटरनेट जाँचकर फिर कोशिश करें।"}
 };
-const EN = {sent:"Sent to +91 {p}",bad_phone:"Enter a valid 10-digit mobile number.",bad_code:"That code is not right. Please check and try again.",expired:"This code has expired. Tap Resend code.",too_many:"Too many wrong tries. Please wait a few minutes and get a new code.",wait:"Please wait a few seconds before asking for a new code.",offline:"You're offline. Check your internet and try again.",fail:"Something went wrong. Please try again.",loadfail:"The course couldn't open. Check your internet and try again."};
+const EN = {or:"or",waq:"Ask on WhatsApp",g_fail:"Google sign-in didn't work. Please try again or use your mobile number.",sent:"Sent to +91 {p}",bad_phone:"Enter a valid 10-digit mobile number.",bad_code:"That code is not right. Please check and try again.",expired:"This code has expired. Tap Resend code.",too_many:"Too many wrong tries. Please wait a few minutes and get a new code.",wait:"Please wait a few seconds before asking for a new code.",offline:"You're offline. Check your internet and try again.",fail:"Something went wrong. Please try again.",loadfail:"The course couldn't open. Check your internet and try again."};
 const $ = (i) => document.getElementById(i);
 const ls = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} } };
 let lang = ls.get(LK); lang = lang === "ta" || lang === "hi" ? lang : "en";
@@ -145,6 +152,31 @@ function restore(data, uid){
 }
 function pinDevice(uid){ let p = {}; try { p = JSON.parse(ls.get(PK) || "{}") || {}; } catch (e) {} if (p.device !== uid) { p.device = uid; ls.set(PK, JSON.stringify(p)); } }
 
+
+/* ---- metrics: anonymous visitor id kept outside the auxilium.* namespace (restore() wipes that) ---- */
+const VK = "aux_vid";
+let vid = ls.get(VK); if (!vid) { vid = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); ls.set(VK, vid); }
+function track(ev, meta){ try { fetch(API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ action: "track", ev, device: vid, path: location.pathname, ref: (location.search || "").slice(0, 150) + (document.referrer ? " | " + document.referrer.slice(0, 140) : ""), meta: meta || {} }) }).catch(() => {}); } catch (e) {} }
+try { if (!sessionStorage.getItem("aux_seen")) { sessionStorage.setItem("aux_seen", "1"); track("visit"); } } catch (e) { track("visit"); }
+$("waq").addEventListener("click", () => track("wa_click", { from: "login" }));
+
+/* ---- Google sign-in ---- */
+const GCID = "__GCID__";
+function signedIn(r){
+  ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, email: r.email || "", at: r.data_at || "" }));
+  restore(r.data || {}, r.uid); openApp(); }
+async function onGoogle(resp){ $("eg").textContent = "";
+  try { const r = await api("google_login", { id_token: resp.credential, device: vid }); signedIn(r); }
+  catch (er) { $("eg").textContent = tr("g_fail"); } }
+function gInit(){ if (!window.google || !google.accounts || !google.accounts.id || GCID.indexOf("__") === 0) return false;
+  google.accounts.id.initialize({ client_id: GCID, callback: onGoogle, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true });
+  const w = Math.min(400, Math.max(220, $("gbtn").clientWidth || 320));
+  google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", width: w, locale: lang === "en" ? "en" : lang });
+  return true; }
+function gLoad(){ if (GCID.indexOf("__") === 0) { $("gsec").hidden = true; return; }
+  const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.defer = true;
+  sc.onload = () => { if (!gInit()) $("gsec").hidden = true; }; sc.onerror = () => { $("gsec").hidden = true; }; document.head.appendChild(sc); }
 /* ---- login steps ---- */
 let phone = "";
 const boxes = [];
@@ -167,9 +199,7 @@ $("s2").onsubmit = async (e) => { e.preventDefault(); if ($("b2").disabled) retu
   if (code().length !== 6) { $("e2").textContent = tr("bad_code"); return; }
   busy($("b2"), true);
   try { const r = await api("otp_verify", { phone, code: code() });
-    ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, at: r.data_at || "" }));
-    restore(r.data || {}, r.uid);
-    openApp(); }
+    signedIn(r); }
   catch (er) { $("e2").textContent = errMsg(er); boxes.forEach((b) => b.value = ""); boxes[0].focus(); }
   finally { busy($("b2"), false); } };
 $("chg").onclick = () => { $("s2").classList.add("hide"); $("s1").classList.remove("hide"); $("ph").focus(); };
@@ -198,10 +228,10 @@ setLang(lang);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 (async () => {
   let a = null; try { a = JSON.parse(ls.get(AK) || "null"); } catch (e) {}
-  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); $("login").hidden = false; return; }
+  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); $("login").hidden = false; gLoad(); return; }
   try { const r = await api("sync_load", { uid: a.uid, token: a.token }, 6000);
     if (r.data && r.data_at && r.data_at > (a.at || "")) { restore(r.data, a.uid); a.at = r.data_at; ls.set(AK, JSON.stringify(a)); } }
-  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); $("login").hidden = false; return; } }
+  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); $("login").hidden = false; gLoad(); return; } }
   pinDevice(a.uid); openApp();
 })();
 }
