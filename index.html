@@ -71,11 +71,131 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 .dk-phone{height:min(900px,calc(100vh - 40px));aspect-ratio:430/900;max-width:440px;border-radius:30px;overflow:hidden;background:#F8F4EE;box-shadow:0 40px 90px -30px #000,0 0 0 10px #0d0906,0 0 0 11px #3a2a1e}
 .dk-phone iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:1000px){.dk-side{display:none}}
+
+/* ---- public landing page (shown before sign-in) ---- */
+.ld{background:var(--bg);color:var(--ink)}
+.ld a{color:inherit}
+.ld-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(18px,calc((100% - 1160px)/2));background:rgba(248,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ld-nav .logo{width:38px;height:38px;font-size:21px;border-radius:10px}
+.ld-nav b{font-weight:600;font-size:15px;display:block;line-height:1.2}.ld-nav small{color:var(--muted);font-size:12px}
+.ld-nav .sp{flex:1}
+.ld-login{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.ld-in{max-width:1160px;margin:0 auto;padding:0 18px}
+.ld-hero{background:radial-gradient(120% 90% at 85% 0%,#4a2e1c 0%,#24170f 48%,#140e0a 100%);color:#F4EDE3;overflow:hidden}
+.ld-hero .ld-in{display:grid;gap:28px;padding-top:36px;padding-bottom:40px}
+@media(min-width:900px){.ld-hero .ld-in{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:72px;padding-bottom:80px;gap:56px}}
+.ld-k{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.24em;color:var(--gold)}
+.ld-hero h1{font:600 clamp(36px,6.4vw,64px)/1.02 "Cormorant Garamond",serif;margin-top:14px;letter-spacing:-.01em}
+.ld-hero h1 i{font-weight:500;color:var(--gold)}
+.ld-hero p.lead{color:#D9CCBC;font-size:clamp(16px,2.2vw,18px);margin-top:16px;max-width:560px}
+.ld-offer{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:22px;padding:12px 16px;border:1px solid rgba(233,197,143,.35);border-radius:14px;background:rgba(233,197,143,.07)}
+.ld-offer span{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.ld-offer s{color:#9c8b79;font-size:15px}.ld-offer b{font:700 30px/1 "Cormorant Garamond",serif;color:#fff}.ld-offer em{font-style:normal;color:#CDBFAF;font-size:14px}
+.ld-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;border:0;border-radius:14px;padding:17px 26px;background:linear-gradient(180deg,#F0CF98,#C99A55);color:#1c120b;font:700 17px inherit;font-family:inherit;cursor:pointer;box-shadow:0 14px 34px -14px rgba(233,197,143,.6);min-height:56px}
+.ld-cta:hover{filter:brightness(1.05)}
+.ld-note{color:#B9AA98;font-size:13.5px;margin-top:10px}
+.ld-pic{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -26px #000;border:1px solid rgba(233,197,143,.25);aspect-ratio:4/3;background:#2a1d14}
+.ld-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-pic figcaption{position:absolute;left:14px;bottom:14px;background:rgba(20,14,10,.78);color:#F4EDE3;font-size:12.5px;padding:7px 12px;border-radius:999px}
+.ld-sec{padding:56px 0}
+@media(min-width:900px){.ld-sec{padding:84px 0}}
+.ld-sec h2{font:600 clamp(30px,4.4vw,44px)/1.08 "Cormorant Garamond",serif;max-width:720px}
+.ld-sec h2 i{font-weight:500;color:var(--acc2)}
+.ld-sec p.sub2{color:var(--muted);margin-top:10px;max-width:620px}
+.ld-feats{display:grid;gap:14px;margin-top:28px}
+@media(min-width:640px){.ld-feats{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.ld-feats{grid-template-columns:repeat(4,1fr)}}
+.ld-feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.ld-feat .n{font:700 34px/1 "Cormorant Garamond",serif;color:var(--acc2)}
+.ld-feat b{display:block;font-size:16px;margin-top:10px}
+.ld-feat p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.ld-rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+@media(min-width:900px){.ld-rooms{grid-template-columns:repeat(4,1fr);gap:14px}}
+.ld-rooms figure{border-radius:16px;overflow:hidden;background:#EFE7DC;aspect-ratio:4/3;margin:0}
+.ld-rooms img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-dark{background:#1C1410;color:#F4EDE3}
+.ld-dark h2 i{color:var(--gold)}
+.ld-steps{display:grid;gap:14px;margin-top:28px;counter-reset:st}
+@media(min-width:900px){.ld-steps{grid-template-columns:repeat(3,1fr)}}
+.ld-step{border:1px solid rgba(233,197,143,.22);border-radius:18px;padding:20px;background:rgba(255,255,255,.03)}
+.ld-step:before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1c120b;font-weight:700}
+.ld-step b{display:block;margin-top:12px;font-size:16px}.ld-step p{color:#CDBFAF;font-size:14.5px;margin-top:6px}
+.ld-price{display:grid;gap:22px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+@media(min-width:900px){.ld-price{grid-template-columns:1fr 1fr;padding:36px;align-items:center}}
+.ld-price .big{font:700 clamp(44px,7vw,60px)/1 "Cormorant Garamond",serif}
+.ld-price s{color:var(--muted);font-size:18px;margin-right:8px}
+.ld-price .inst{font-weight:600;color:var(--acc2);margin-top:8px}
+.ld-price ul{list-style:none;padding:0;display:grid;gap:10px}
+.ld-price li{display:flex;gap:10px;font-size:15px}.ld-price li:before{content:"✓";color:#1F6B47;font-weight:700}
+.ld-price .ld-cta{margin-top:18px;background:var(--dark);color:#fff;box-shadow:none}
+.ld-foot{padding:36px 0 110px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media(min-width:900px){.ld-foot{padding-bottom:40px}}
+.ld-foot .wa{justify-content:flex-start;margin:0 0 12px;padding:6px 0}
+.ld-foot a.pl{color:var(--muted)}
+.ld-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(28,20,16,.96);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.ld-bar.on{transform:none}
+.ld-bar div{flex:1;color:#F4EDE3;font-size:13px;line-height:1.3}.ld-bar div b{display:block;font-size:16px}
+.ld-bar .ld-cta{margin:0;padding:12px 18px;min-height:46px;font-size:15px}
+@media(min-width:900px){.ld-bar{display:none}}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;margin-bottom:6px;text-align:left}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="ld" id="land" hidden>
+<header class="ld-nav"><div class="logo">A</div><div><b>Auxilium</b><small>School of Interior Design · since 1989</small></div><span class="sp"></span><button class="ld-login" type="button" data-go>Log in</button></header>
+<section class="ld-hero"><div class="ld-in">
+ <div>
+  <p class="ld-k">SINCE 1989 · EGMORE, CHENNAI</p>
+  <h1>Become an interior designer. <i>Learn from home.</i></h1>
+  <p class="lead">A 4-month diploma — finish sooner at your own pace — with step-by-step lessons, draw-along videos, 1,344 homes to explore in 3D, live exams and a certificate. In English, தமிழ் or हिन्दी.</p>
+  <div class="ld-offer"><span>CHRISTMAS &amp; NEW YEAR OFFER</span><s>₹21,999</s><b>₹19,500</b><em>or 2 instalments of ₹10,000</em></div>
+  <div><button class="ld-cta" type="button" data-go>Start the free 15-minute demo</button></div>
+  <p class="ld-note">Sign in with Google · no payment needed · everything opens for 15 minutes</p>
+ </div>
+ <figure class="ld-pic"><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/villa-luxury-1.jpg" alt="A modern two-storey villa from the course's 3D design library" loading="eager"><figcaption>From the 3D design library</figcaption></figure>
+</div></section>
+<section class="ld-sec"><div class="ld-in">
+ <h2>Everything you need to <i>start designing</i></h2>
+ <p class="sub2">Built by a school that has trained interior designers in Chennai for over 35 years.</p>
+ <div class="ld-feats">
+  <div class="ld-feat"><div class="n">10</div><b>Units of lessons</b><p>Read one short lesson at a time, then check yourself with a quick quiz.</p></div>
+  <div class="ld-feat"><div class="n">126</div><b>Draw-along tutorials</b><p>Plans, elevations and views, drawn step by step with pencil and paper.</p></div>
+  <div class="ld-feat"><div class="n">1,344</div><b>Homes in 3D</b><p>Open real rooms, walk through them and rearrange them your way.</p></div>
+  <div class="ld-feat"><div class="n">40</div><b>Question live exams</b><p>Practise with instant answers, then take timed exams. Earn your certificate.</p></div>
+ </div>
+ <div class="ld-rooms">
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/living-japandi-6.jpg" alt="Japandi living room" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/kitchen-mediterranean-5.jpg" alt="Mediterranean kitchen" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/bedroom-mediterranean-0.jpg" alt="Bedroom with a patterned rug" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/office-artdeco-3.jpg" alt="Art deco home office" loading="lazy"></figure>
+ </div>
+</div></section>
+<section class="ld-sec ld-dark"><div class="ld-in">
+ <h2>How the <i>free demo</i> works</h2>
+ <div class="ld-steps">
+  <div class="ld-step"><b>Sign in with Google</b><p>One tap. No form to fill, no payment.</p></div>
+  <div class="ld-step"><b>Explore for 15 minutes</b><p>Lessons, draw-alongs, the 3D studio and live exams are all open.</p></div>
+  <div class="ld-step"><b>Decide</b><p>Join the course, or keep Unit 1 free for as long as you like.</p></div>
+ </div>
+ <button class="ld-cta" type="button" data-go>Start the free demo</button>
+</div></section>
+<section class="ld-sec"><div class="ld-in">
+ <h2>One fee. <i>The full diploma.</i></h2>
+ <div class="ld-price">
+  <div><p class="ld-k" style="color:var(--acc2)">CHRISTMAS &amp; NEW YEAR OFFER</p><p style="margin-top:10px"><s>₹21,999</s><span class="big">₹19,500</span></p><p class="inst">or pay in 2 instalments of ₹10,000</p>
+   <button class="ld-cta" type="button" data-go>Try it free first</button></div>
+  <ul><li>4-month diploma with a certificate — go faster if you like</li><li>All 10 units of lessons and quizzes</li><li>126 draw-along tutorials</li><li>1,344 homes to explore in 3D</li><li>Practice questions and live exams</li><li>Design assignments, marked by the school</li></ul>
+ </div>
+</div></section>
+<footer class="ld-foot"><div class="ld-in">
+ <a class="wa" id="waq2" href="https://wa.me/919962998698?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Questions? Chat with us on WhatsApp</span></a>
+ <p>Auxilium School of Interior Design · D-8 Halls Towers, 56 Halls Road, Egmore, Chennai 600008 · <a href="tel:+919962998698">+91 99629 98698</a></p>
+ <p style="margin-top:8px"><a class="pl" href="privacy.html">Privacy policy</a></p>
+</div></footer>
+<div class="ld-bar" id="ldbar"><div><b>₹19,500</b>or 2 × ₹10,000 · try free first</div><button class="ld-cta" type="button" data-go>Start free demo</button></div>
+</div>
 <div class="wrap" id="login" hidden>
   <div class="hero">
     <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9C58F" stroke-width="1"><path d="M0 0L170 90H430L600 0M170 90V280M430 90V280M0 400L170 280H430L600 400M170 280H430"/><path d="M240 120H360V200H240ZM300 120V200M240 160H360" stroke-opacity=".8"/><path d="M500 40V95M485 110L500 95L515 110Z"/><path d="M250 300H350V318H250Z" stroke-opacity=".7"/></svg>
@@ -87,6 +207,7 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
     <div class="top"><div class="logo">A</div><div><b>Auxilium</b><small data-t="school">School of Interior Design</small></div>
       <div class="langs" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ta">தமிழ்</button><button data-l="hi">हिन्दी</button></div></div>
     <div class="card" id="gcard">
+      <button class="back" type="button" id="toLand">← About the course</button>
       <h1 data-t="t1">Log in to start learning</h1>
       <p class="sub" data-t="sg">Continue with your Google account. It takes a few seconds.</p>
       <div class="gwrap" id="gbtn"></div><p class="err" id="eg" role="alert"></p>
@@ -117,7 +238,7 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 <script>
 {
 const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
-const VER = "7133e026fd", PARTS = 3, TOTAL = 7906891;
+const VER = "2ec60b546d", PARTS = 3, TOTAL = 8034651;
 const AK = "auxilium.auth.v1", LK = "auxilium.lang.v1", PK = "auxilium.profile.v1";
 const T = {
  en:{},
@@ -188,6 +309,18 @@ function gFail(){ $("eg").textContent = tr("g_load"); }
 function gLoad(){ if (GCID.indexOf("__") === 0) { gFail(); return; }
   const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.defer = true;
   sc.onload = () => { if (!gInit()) gFail(); }; sc.onerror = gFail; document.head.appendChild(sc); }
+
+function showLogin(){ $("land").hidden = true; $("login").hidden = false; gLoad(); try { scrollTo(0, 0); } catch (e) {} }
+function showStart(){
+  let seen = false; try { seen = location.hash === "#login" || sessionStorage.getItem("aux_ld") === "1"; } catch (e) {}
+  if (seen) { showLogin(); return; }
+  showLand();
+}
+function showLand(){ $("login").hidden = true; $("land").hidden = false; try { scrollTo(0, 0); } catch (e) {} }
+document.querySelectorAll("#land [data-go]").forEach((b) => b.addEventListener("click", () => { try { sessionStorage.setItem("aux_ld", "1"); } catch (e) {} showLogin(); }));
+{ const bar = $("ldbar"); const onS = () => bar.classList.toggle("on", !$("land").hidden && scrollY > 520); addEventListener("scroll", onS, { passive: true }); }
+$("waq2").addEventListener("click", () => track("wa_click", { from: "landing" }));
+$("toLand").addEventListener("click", showLand);
 /* ---- login steps ---- */
 let phone = "";
 const boxes = [];
@@ -249,10 +382,10 @@ setLang(lang);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 (async () => {
   let a = null; try { a = JSON.parse(ls.get(AK) || "null"); } catch (e) {}
-  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); $("login").hidden = false; gLoad(); return; }
+  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); showStart(); return; }
   try { const r = await api("sync_load", { uid: a.uid, token: a.token }, 6000);
     if (r.data && r.data_at && r.data_at > (a.at || "")) { restore(r.data, a.uid); a.at = r.data_at; ls.set(AK, JSON.stringify(a)); } }
-  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); $("login").hidden = false; gLoad(); return; } }
+  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); showStart(); return; } }
   pinDevice(a.uid); openApp();
 })();
 }
