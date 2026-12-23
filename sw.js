@@ -1,5 +1,5 @@
 /* Auxilium: the page always comes from the network when online; the course files are cached once (their names change with each version). */
-const C = "aux-c5091a0e32";
+const C = "aux-7133e026fd";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
