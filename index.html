@@ -134,6 +134,25 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 .ld-foot a.pl{color:var(--muted)}
 .ld-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(28,20,16,.96);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
 .ld-bar.on{transform:none}
+.lead{margin-top:22px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(233,197,143,.3);max-width:460px}
+.lead h3{font:600 22px/1.2 "Cormorant Garamond",serif;color:#fff}.lead p.s{color:#CDBFAF;font-size:14px;margin-top:4px}
+.lead label{display:block;margin-top:12px;font-size:13px;color:#E8DCCB}
+.lead input{display:block;width:100%;margin-top:5px;padding:13px 14px;border-radius:12px;border:1px solid rgba(233,197,143,.4);background:#fff;color:#1C1915;font:16px inherit;font-family:inherit;min-height:48px}
+.lead input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lead .ld-cta{width:100%;margin-top:14px}
+.lead .err{color:#FFB4A0;font-size:13.5px;margin-top:8px;min-height:1px}
+.lead .ok{color:#fff;font-size:15px}.lead .ok b{display:block;font:600 22px/1.25 "Cormorant Garamond",serif;margin-bottom:6px}
+.lead .fine{color:#9c8b79;font-size:12px;margin-top:10px}
+.wa2{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;min-height:50px;border-radius:14px;background:#1F8A55;color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;max-width:460px}
+.wa2 svg{width:20px;height:20px}
+.ld-bar.on.nb{transform:translateY(110%)}
+.iab{position:fixed;inset:0;z-index:20;background:rgba(10,7,5,.72);display:flex;align-items:flex-end;justify-content:center}
+.iab[hidden],#iabOpen[hidden],.lead [hidden]{display:none!important}
+.iab>div{background:#FBF7F1;color:#1C1915;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.iab h3{font:600 24px/1.2 "Cormorant Garamond",serif}.iab p{color:#5E554C;font-size:15px;margin-top:8px}
+.iab .ld-cta{width:100%;margin-top:16px}.iab .alt{display:block;width:100%;margin-top:10px;background:none;border:1px solid #D9CCBC;border-radius:14px;min-height:50px;font:600 15px inherit;font-family:inherit;color:#3A2E24;cursor:pointer}
+.iab ol{margin:10px 0 0 18px;color:#3A2E24;font-size:15px}
+
 .ld-bar div{flex:1;color:#F4EDE3;font-size:13px;line-height:1.3}.ld-bar div b{display:block;font-size:16px}
 .ld-bar .ld-cta{margin:0;padding:12px 18px;min-height:46px;font-size:15px}
 @media(min-width:900px){.ld-bar{display:none}}
@@ -153,6 +172,16 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
   <div class="ld-offer"><span>CHRISTMAS &amp; NEW YEAR OFFER</span><s>₹21,999</s><b>₹19,500</b><em>or 2 instalments of ₹10,000</em></div>
   <div><button class="ld-cta" type="button" data-go>Start the free 15-minute demo</button></div>
   <p class="ld-note">Sign in with Google · no payment needed · everything opens for 15 minutes</p>
+
+  <form class="lead" id="lead" novalidate>
+   <div id="leadF"><h3>Get a free call back</h3><p class="s">Leave your number. The school will call you with the course details.</p>
+   <label>Your name<input id="lnName" maxlength="60" autocomplete="name" required></label>
+   <label>Mobile number<input id="lnPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile" required></label>
+   <button class="ld-cta" type="submit" id="lnGo">Call me back</button><p class="err" id="lnErr" role="alert"></p>
+   <p class="fine">Only Auxilium will use your number, to tell you about the course.</p></div>
+   <div class="ok" id="leadOk" hidden><b>Thank you!</b>The school will call you soon. You can also message us on WhatsApp right now.</div>
+  </form>
+  <a class="wa2" id="waHero" href="https://wa.me/919962998698?text=Hi%2C%20I%20saw%20your%20ad.%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Chat with us on WhatsApp</span></a>
  </div>
  <figure class="ld-pic"><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/villa-luxury-1.jpg" alt="A modern two-storey villa from the course's 3D design library" loading="eager"><figcaption>From the 3D design library</figcaption></figure>
 </div></section>
@@ -196,6 +225,14 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 </div></footer>
 <div class="ld-bar" id="ldbar"><div><b>₹19,500</b>or 2 × ₹10,000 · try free first</div><button class="ld-cta" type="button" data-go>Start free demo</button></div>
 </div>
+<div class="iab" id="iab" hidden role="dialog" aria-modal="true" aria-labelledby="iabT"><div>
+ <h3 id="iabT">Open in your browser to sign in</h3>
+ <p>Google sign-in doesn't work inside Instagram or Facebook. Open this page in Chrome or Safari to start the free demo.</p>
+ <a class="ld-cta" id="iabOpen" href="#">Open in Chrome</a>
+ <div id="iabHow"><p>If that doesn't open, tap <b>⋯</b> or <b>⋮</b> at the top right, then <b>Open in external browser</b>.</p></div>
+ <button class="alt" type="button" id="iabCall">Request a call back instead</button>
+ <button class="alt" type="button" id="iabX">Close</button>
+</div></div>
 <div class="wrap" id="login" hidden>
   <div class="hero">
     <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9C58F" stroke-width="1"><path d="M0 0L170 90H430L600 0M170 90V280M430 90V280M0 400L170 280H430L600 400M170 280H430"/><path d="M240 120H360V200H240ZM300 120V200M240 160H360" stroke-opacity=".8"/><path d="M500 40V95M485 110L500 95L515 110Z"/><path d="M250 300H350V318H250Z" stroke-opacity=".7"/></svg>
@@ -291,6 +328,48 @@ function track(ev, meta){ try { fetch(API, { method: "POST", keepalive: true, he
   body: JSON.stringify({ action: "track", ev, device: vid, path: location.pathname, ref: (location.search || "").slice(0, 150) + (document.referrer ? " | " + document.referrer.slice(0, 140) : ""), meta: meta || {} }) }).catch(() => {}); } catch (e) {} }
 try { if (!sessionStorage.getItem("aux_seen")) { sessionStorage.setItem("aux_seen", "1"); track("visit"); } } catch (e) { track("visit"); }
 $("waq").addEventListener("click", () => track("wa_click", { from: "login" }));
+/* ---- call-back form, WhatsApp, and Instagram/Facebook in-app browsers (Google blocks sign-in there) ---- */
+{
+const ua = navigator.userAgent || "";
+const IAB = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads/i.test(ua);
+const isAndroid = /Android/i.test(ua);
+const lead = $("lead"), lnErr = $("lnErr"), lnGo = $("lnGo");
+lead.addEventListener("submit", async (e) => {
+  e.preventDefault(); lnErr.textContent = "";
+  const name = $("lnName").value.trim(); let ph = $("lnPhone").value.replace(/[^0-9+]/g, "");
+  const d = ph.replace(/^\+?91/, "").replace(/^0/, "");
+  if (name.length < 2) { lnErr.textContent = "Please enter your name."; $("lnName").focus(); return; }
+  if (!/^[6-9][0-9]{9}$/.test(d)) { lnErr.textContent = "Please enter a valid 10-digit mobile number."; $("lnPhone").focus(); return; }
+  lnGo.disabled = true; lnGo.textContent = "Sending…";
+  const src = (location.search || "").slice(0, 120) + (IAB ? " · in-app" : "");
+  try {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 20000);
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
+      body: JSON.stringify({ action: "ticket_create", device: vid, name, phone: d, course: "Website call-back",
+        question: "CALL-BACK REQUEST from learn.ab12.in. Please call " + name + " on " + d + ". Source: " + (src || "direct") }) });
+    clearTimeout(t); const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.id) throw new Error("x");
+    track("enrol_click", { from: "callback" });
+    try { localStorage.setItem("aux_lead", "1"); } catch (er) {}
+    $("leadF").hidden = true; $("leadOk").hidden = false;
+  } catch (er) {
+    lnGo.disabled = false; lnGo.textContent = "Call me back";
+    lnErr.textContent = "Couldn't send. Check your internet and try again, or message us on WhatsApp.";
+  }
+});
+try { if (localStorage.getItem("aux_lead") === "1") { $("leadF").hidden = true; $("leadOk").hidden = false; } } catch (e) {}
+["waHero", "waq2"].forEach((id) => { const a = $(id); if (a) a.addEventListener("click", () => track("wa_click", { from: id })); });
+try { const bar = $("ldbar"); const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach((x) => { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); bar.classList.toggle("nb", seen.size > 0); }); [lead, $("waHero")].forEach((el) => el && io.observe(el)); } catch (e) {}
+const sheet = $("iab");
+const url = location.href.split("#")[0];
+$("iabOpen").href = isAndroid ? "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end" : url;
+if (!isAndroid) { $("iabOpen").hidden = true; $("iabT").textContent = "Open in Safari to sign in"; }
+$("iabX").addEventListener("click", () => { sheet.hidden = true; });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.hidden = true; });
+$("iabCall").addEventListener("click", () => { sheet.hidden = true; lead.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => { try { $("lnName").focus(); } catch (e) {} }, 400); });
+if (IAB) document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); sheet.hidden = false; track("offer_view", { from: "inapp_sheet" }); }, true);
+}
+
 
 /* ---- Google sign-in ---- */
 const GCID = "272085409471-u1co4rksrt85bu52t2p9l395v8u60utc.apps.googleusercontent.com";
