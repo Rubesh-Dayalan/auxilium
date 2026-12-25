@@ -45,6 +45,11 @@ body.in3d .tabs,body.in3d .top,body.in3d #bg3d{display:none}
 .topic h1{margin:6px 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
 .prose p{margin-bottom:10px}.prose p:last-child{margin-bottom:0}.note{background:#fbf3e7;border-radius:12px;padding:12px 14px;font-size:15px}
+.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.weeks{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.weeks{grid-template-columns:repeat(4,1fr)}}
+.wk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:3px}
+.wk small{font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}.wk b{font-size:13px;font-weight:500;line-height:1.3}
+.wk.done{background:#eef6f0;border-color:#cfe5d6}.wk.done small{color:var(--wa)}
+.kp{margin:0 0 0 20px}.kp li{margin:6px 0}.tryit{background:#fbf3e7}
 .muted{color:var(--muted)}.small{font-size:13px;margin:8px 2px}.center{text-align:center;margin-top:20px}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
 @media(min-width:700px){.dgrid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.dgrid{grid-template-columns:repeat(4,1fr)}}
@@ -3950,6 +3955,265 @@ window.AUX_TOPICS = [
 ];
 </script>
 <script>
+window.AUX_NOTES={
+ "1": {
+  "points": [
+   "Every interior is built from a few basic elements: space, line, form, shape, colour, texture, pattern and light.",
+   "Principles such as balance, rhythm, emphasis, proportion, scale and unity guide how those elements are arranged.",
+   "Balance can be symmetrical, like a matching pair of lamps, or asymmetrical, using unequal items of similar visual weight.",
+   "A focal point, such as a feature wall or a carved door, gives the eye a place to rest.",
+   "Good design starts by understanding the space and its users before choosing any finish or furniture."
+  ],
+  "try": "Sketch one wall of a room in your home and label every element you see, then name the principle each one supports."
+ },
+ "2": {
+  "points": [
+   "The Munsell system describes every colour by three qualities: hue, value (lightness) and chroma (strength or purity).",
+   "Common schemes include monochromatic, analogous, complementary and triadic, each built from positions on the colour wheel.",
+   "Warm colours tend to feel cosy and lively, while cool colours tend to feel calm and spacious.",
+   "Light changes colour, so always check a shade in both daylight and evening lighting before deciding.",
+   "Finishes such as matt, satin and gloss affect how a wall reflects light and how easily it can be cleaned.",
+   "In humid, rainy seasons, washable finishes and good ventilation help walls stay fresh for longer."
+  ],
+  "try": "Draw a simple colour wheel with coloured pencils, then plan two different colour schemes for your own bedroom."
+ },
+ "3": {
+  "points": [
+   "Anthropometry is the study of human body measurements, and it is the starting point for comfortable interiors.",
+   "Heights of counters, chairs, tables, shelves and switches should all relate to the people who will use them.",
+   "Ergonomics looks at how people move and work, so a space feels easy rather than tiring.",
+   "Designers plan clearances around furniture so people can walk, sit and open doors without bumping into things.",
+   "Always consider children, older family members and people with limited mobility when choosing heights and reach."
+  ],
+  "try": "With a measuring tape, measure the height of your dining table, a chair seat and the kitchen counter, and note how comfortable each feels."
+ },
+ "4": {
+  "points": [
+   "Clear, even lettering makes a drawing easy to read and gives it a professional look.",
+   "A scale lets a large room fit on paper; for example, at 1:50, one centimetre on paper represents fifty centimetres.",
+   "Designers should be comfortable with both metric and imperial measurements, since both are still used on Indian sites.",
+   "Isometric drawings show three faces of an object, with the depth lines drawn at 30 degrees to the horizontal.",
+   "One-point perspective uses one vanishing point, and two-point perspective uses two, placed on the horizon line.",
+   "Accurate measuring and neat line work are the foundation for every drawing that follows."
+  ],
+  "try": "Measure your study table and draw its top view at a scale of 1:10, then letter the title neatly underneath."
+ },
+ "5": {
+  "points": [
+   "This builds on Drafting One by applying isometric and axonometric views to whole rooms, not just single objects.",
+   "Start with the floor plan, then raise the walls to the correct height to build the three-dimensional view.",
+   "Add furniture as simple boxes first, then refine their shapes once the proportions look right.",
+   "Keep all measurements to the same scale so the room and its contents stay in proportion.",
+   "Line weight matters: use darker lines for walls and lighter lines for furniture and details."
+  ],
+  "try": "Draw an isometric view of one corner of your living room, showing two walls, the floor and at least two pieces of furniture."
+ },
+ "6": {
+  "points": [
+   "A pelmet is a rigid box-like cover over the curtain top, while a valance is a soft fabric heading.",
+   "Both hide curtain tracks and rods and help frame a window neatly.",
+   "Curtain styles include pleated, eyelet and tab-top, and each gives a different fall and fullness of fabric.",
+   "Blinds, such as roller, Roman and vertical blinds, offer a simpler, more compact alternative to curtains.",
+   "Choose fabrics considering sunlight, privacy, cleaning and humidity, especially in rooms that face the afternoon sun.",
+   "Lining curtains can protect the fabric from fading and help keep rooms cooler."
+  ],
+  "try": "Measure one window at home and sketch two treatment options for it, one with a pelmet and one with a blind."
+ },
+ "7": {
+  "points": [
+   "An electrical layout shows the planned positions of lights, switches, sockets, fans and other points on the floor plan.",
+   "Standard symbols keep the drawing clear, and a legend on the sheet explains each symbol used.",
+   "Plan switches near doors at a comfortable reach, and sockets where furniture and appliances will actually go.",
+   "Each room has different needs: bedside points in bedrooms, appliance points in kitchens and safe, suitable points in toilets.",
+   "The designer plans positions only; a licensed electrician must design the circuits and carry out all installation work.",
+   "A neat presentation combines the floor plan, electrical layout and notes so the client can follow it easily."
+  ],
+  "try": "On paper, draw your bedroom's floor plan and mark where every switch, socket, light and fan is located today, using simple symbols."
+ },
+ "8": {
+  "points": [
+   "Every design project follows a process: brief, site study, concept, planning, drawings and presentation.",
+   "For a bungalow, think about how family members move between living, dining, kitchen and private areas.",
+   "An architect's office needs quiet work areas, a meeting space, storage for drawings and good natural light.",
+   "Bubble diagrams help you arrange spaces by how closely they need to connect before drawing the final plan.",
+   "There is rarely one right answer, so sketch several options and compare them against the brief."
+  ],
+  "try": "Draw a bubble diagram of your own home, showing each room as a circle and linking rooms that are used together."
+ },
+ "9": {
+  "points": [
+   "Furniture design balances three things: how a piece is used, how it is built and how it looks.",
+   "Start from the user's body measurements and the room size, then decide the overall dimensions.",
+   "Custom pieces such as wardrobes, TV cabinets and dressing tables are designed to fit the exact space available.",
+   "Working drawings show the plan, front elevation, side elevation and key details with dimensions.",
+   "Material choice affects strength, weight, finish and how well the piece copes with humidity.",
+   "Folding and multi-use furniture is especially useful in compact city flats."
+  ],
+  "try": "Choose one piece of furniture at home and draw its front view and side view with all its main measurements."
+ },
+ "10": {
+  "points": [
+   "Interior design has always been linked with the decorative arts, such as carving, textiles, metalwork and painting.",
+   "Each period reflects the materials, crafts and way of life of its time.",
+   "Classical styles favour symmetry and ornament, while modern styles favour simple forms and less decoration.",
+   "India has a rich interior heritage, including courtyard homes, carved wooden pillars, handmade tiles and woven textiles.",
+   "Studying history helps designers understand where today's styles come from and use them thoughtfully."
+  ],
+  "try": "Look around your home and list three objects or details that seem inspired by traditional design, and describe what makes them traditional."
+ },
+ "11": {
+  "points": [
+   "Interior lighting is usually planned in three layers: ambient (general), task and accent lighting.",
+   "Task lighting is needed for reading, cooking and grooming, so place it where the activity happens.",
+   "Accent lighting highlights artwork, textures or display shelves and adds depth to a room.",
+   "Light colour ranges from warm to cool; warm light feels relaxing, while cool light suits work areas.",
+   "Make good use of daylight first, then plan artificial lighting to support it.",
+   "The designer plans fixture positions and effects; a licensed electrician carries out the wiring and installation."
+  ],
+  "try": "In the evening, walk through your home and note which areas feel too dark or too bright, and suggest one change for each."
+ },
+ "12": {
+  "points": [
+   "Every material has aesthetic qualities such as colour, texture, pattern and how it reflects light.",
+   "Materials should work together, so the floor, walls, furniture and fabrics feel like one family.",
+   "Natural materials include wood, stone, cotton and jute, while man-made ones include tiles, laminates and glass.",
+   "Think about maintenance, durability and climate, especially humidity and heavy rain, when choosing materials.",
+   "A sample board with small pieces of chosen materials helps clients see a scheme before it is built."
+  ],
+  "try": "Make a list of every material you can see in your kitchen and describe the texture and finish of each one."
+ },
+ "13": {
+  "points": [
+   "A fast food restaurant needs a clear flow from entrance to counter, seating and exit.",
+   "Keep kitchen, storage and service areas separate from customer areas, with easy movement for staff.",
+   "Seating can mix tables for two, four and larger groups to suit different visitors.",
+   "Durable, easy-to-clean surfaces are important in busy food spaces.",
+   "Colour, lighting and signage help create a lively, recognisable identity for the outlet.",
+   "Plan for accessibility, including step-free entry and enough space for a wheelchair to move."
+  ],
+  "try": "From memory, sketch the layout of any eatery you have visited and mark the counter, seating, entrance and kitchen areas."
+ },
+ "14": {
+  "points": [
+   "A plan is a horizontal cut through a space seen from above, usually taken through the doors and windows.",
+   "An elevation is a straight-on view of a wall, showing heights, openings and finishes.",
+   "A section is a vertical cut through the space, revealing ceiling heights, floor levels and hidden layers.",
+   "Details are enlarged drawings that explain exactly how parts are joined or finished.",
+   "Structural parts such as columns, beams and load-bearing walls must be shown clearly and never altered without an engineer's approval.",
+   "Consistent symbols, line weights and dimensions make the full drawing set easy to understand."
+  ],
+  "try": "Draw the plan and one elevation of your bathroom or kitchen, labelling the door, window and main fixtures."
+ },
+ "15": {
+  "points": [
+   "Estimation means working out how much material and labour a piece of work will need.",
+   "Break each furniture item into its parts, such as top, sides, shelves and doors, and measure each one.",
+   "Calculate quantities like board area, edge banding length, hardware count and finish area.",
+   "Add a sensible allowance for cutting waste, since full sheets rarely fit parts exactly.",
+   "Labour is estimated by the time and skills needed for each stage, such as cutting, joining and finishing.",
+   "A clear, itemised estimate helps clients understand the work and avoids confusion later."
+  ],
+  "try": "Pick a simple table or shelf at home, list all its parts with their sizes, and work out the total area of board used."
+ },
+ "16": {
+  "points": [
+   "Freehand sketching lets you quickly show a client how a finished room will look.",
+   "One-point perspective suits views looking straight into a room, with all depth lines meeting at one vanishing point.",
+   "Two-point perspective suits corner views, with lines receding to two vanishing points on the horizon line.",
+   "The horizon line sits at the viewer's eye level, which changes how much floor or ceiling you see.",
+   "Start with light guide lines, add furniture as boxes, then add detail, shade and texture.",
+   "Regular daily practice builds speed and confidence more than any single long session."
+  ],
+  "try": "Stand at the doorway of a room and sketch it in one-point perspective, marking the horizon line and vanishing point first."
+ },
+ "17": {
+  "points": [
+   "Building services include air conditioning, water supply, drainage and sanitation.",
+   "Common air conditioning types include split, window and central systems, each with different space needs.",
+   "Designers plan positions for indoor equipment, drain pipes and outlets so they fit neatly with ceilings and furniture.",
+   "Water supply and drainage lines affect where kitchens, toilets and washing areas can be placed.",
+   "Good ventilation, especially in kitchens and toilets, helps control moisture and odour in humid weather.",
+   "Designers plan positions only; licensed plumbers and air conditioning technicians must carry out all installation work."
+  ],
+  "try": "Find where water enters your kitchen or bathroom and where it drains out, and sketch the route on a simple plan."
+ },
+ "18": {
+  "points": [
+   "A jewellery shop needs a welcoming entrance, attractive displays and a strong sense of trust and security.",
+   "Display counters should be at a comfortable height for customers to sit or stand while viewing items.",
+   "Careful lighting is essential, since it brings out the sparkle and colour of metals and stones.",
+   "Plan separate zones for display, customer seating, billing and a secure back-office or storage area.",
+   "Security features are planned with specialists, while the designer integrates them neatly into the interior."
+  ],
+  "try": "Sketch the front view of a display counter, showing its height, glass top, internal lighting position and storage below."
+ },
+ "19": {
+  "points": [
+   "A professional designer works with honesty, clear communication and respect for the client's needs and budget.",
+   "Begin each project by agreeing the scope of work, the deliverables and the timeline in writing.",
+   "Keep records of drawings, approvals and changes so everyone stays on the same page.",
+   "Coordinate respectfully with contractors, craftspeople and other consultants on site.",
+   "Keep learning about new materials, methods and safety practices throughout your career."
+  ],
+  "try": "Write a one-page sample design brief for redesigning your own living room, listing the needs, likes and limits of your family."
+ },
+ "20": {
+  "points": [
+   "Furniture is commonly made from solid wood or engineered boards such as plywood, MDF and particle board.",
+   "Solid wood is strong and can be repaired, but it can move slightly with changes in humidity.",
+   "Engineered boards are stable and come in large sheets, which makes them common for wardrobes and modular furniture.",
+   "Common joints include butt, dowel, mortise-and-tenon and dovetail joints, each with different strengths.",
+   "Protecting wood from moisture and termites is important for long-lasting furniture in a humid climate.",
+   "Good hardware, like hinges and drawer channels, matters as much as good joinery for everyday use."
+  ],
+  "try": "Open a drawer or cupboard at home and sketch how its corners are joined, then guess which type of joint it uses."
+ },
+ "21": {
+  "points": [
+   "Landscaping brings plants and greenery into and around a home, improving its look and feel.",
+   "Indoor plants need the right amount of light, so match each plant to a bright, medium or low-light spot.",
+   "Overwatering is a common problem; check the soil before watering and ensure pots drain well.",
+   "Balconies and small terraces can host container gardens, vertical planters and climbers.",
+   "In the monsoon, check that pots and planters drain properly so water does not collect.",
+   "Choose plants that suit the local climate, as they usually need less care."
+  ],
+  "try": "Note which windows in your home get morning sun, afternoon sun or little sun, and suggest a suitable spot for a plant."
+ },
+ "22": {
+  "points": [
+   "This builds on Materials and Methods by looking at a wider range of finishes for floors, walls, ceilings and furniture.",
+   "Flooring options include vitrified tiles, natural stone, wood and vinyl, each suited to different uses.",
+   "Wall finishes range from paint and texture to wallpaper, panelling and cladding.",
+   "Ceilings may use gypsum board, mineral fibre tiles, wood or metal systems.",
+   "Compare materials on appearance, durability, maintenance, moisture resistance and suitability for the space.",
+   "Use reliable online sources to research materials, and cross-check facts before using them in your answers."
+  ],
+  "try": "Make a table comparing three flooring materials on look, durability, maintenance and how they cope with water."
+ },
+ "23": {
+  "points": [
+   "Commercial projects such as showrooms, banks and agencies each have their own needs for display, service and work.",
+   "Study how customers and staff will move through the space before arranging displays and counters.",
+   "A showroom should guide visitors past the products, with clear sightlines and good lighting.",
+   "Offices and agencies need a balance of focused work areas, meeting spaces and storage.",
+   "Present each solution with a clear plan, elevations and key sections, as the brief requires.",
+   "Look at past solutions and online references for ideas, but always develop your own original design."
+  ],
+  "try": "Choose any shop you know well and sketch a rough plan from memory, showing the entrance, displays, counter and storage."
+ },
+ "24": {
+  "points": [
+   "Interior materials and products keep changing, so designers stay updated throughout their careers.",
+   "Exhibitions and trade fairs are a good way to see and touch new materials, fittings and finishes.",
+   "Visiting interiors under construction, with proper permission, shows how drawings turn into real spaces.",
+   "Carry a notebook to record material names, finishes, sizes and your own observations.",
+   "On any site, follow safety instructions and stay clear of tools, open wiring and work at height."
+  ],
+  "try": "Start a material scrapbook: sketch and describe every interesting surface or finish you notice at home this week."
+ }
+};
+</script>
+<script>
 /* 3D design library core (Ralso build) */
 /* src: designs.js — Auxilium 3D design library: 1,000+ generated rooms & buildings, viewer, studio editor */
 (function () {
@@ -4449,6 +4713,8 @@ const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
 const NOTE = "For all theory topics only a brief explanation is given. Questions are given to be answered referring to the internet.";
 const TOPICS = window.AUX_TOPICS; /* [title, body, theory] — word for word from auxilium.in/syllabus.php */
 const PACKETS = ["fi1Dy2PwD-s","o20EQQ6q1bc","0YAeRCAFrlw","c3DHrAteOSI","QrQr0oW1qaA","aPWWswRHqqY","huFag5I1pzw","Ch6f5vQNGy4","TWSE-eZvEZA","Rbwj44drQv0","JDwJBxeI1Ls","A8CAsyuSXnQ","W7QSjm0l2rk","QHNcqOaVqAo"];
+const NOTES = window.AUX_NOTES || {};
+const week = (n) => Math.ceil(n / 2);
 const ord = (n) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 
 /* 3D rooms that go with each topic (room types; optional styles) */
@@ -4500,11 +4766,13 @@ const dcard = (id) => { const m = A.designMeta(id); return `<a class="dcard" hre
 const V = {};
 V[""] = function () {
   const n = doneCount(), nx = nextTopic(), pct = Math.round(n * 100 / TOPICS.length);
-  const row = (t, i) => { const k = i + 1; return `<a class="trow${DONE[k] ? " done" : ""}" href="#/t/${k}"><span class="tn">${DONE[k] ? ic("check") : String(k).padStart(2, "0")}</span><span class="tt"><b>${esc(t[0])}</b><small>Topic ${k}</small></span>${ic("next")}</a>`; };
+  const row = (t, i) => { const k = i + 1; return `<a class="trow${DONE[k] ? " done" : ""}" href="#/t/${k}"><span class="tn">${DONE[k] ? ic("check") : String(k).padStart(2, "0")}</span><span class="tt"><b>${esc(t[0])}</b><small>Week ${week(k)}</small></span>${ic("next")}</a>`; };
   return `<section class="hero"><p class="eyebrow">Auxilium School of Interior Design · Estd. 1989</p><h1>Interior Design Course</h1>
   <p class="lede">The course syllabus topic by topic, the assignment videos, and ${COUNT.toLocaleString("en-IN")} rooms in 3D to practise your drawing.</p>
   <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><span>${n} of ${TOPICS.length} topics done</span></div>
   <a class="btn" href="#/t/${nx}">${n ? "Continue" : "Start"} · Topic ${nx}</a></section>
+  <h2 class="sec">Your 3-month plan</h2><p class="muted">Two topics a week. Read the topic, watch its assignment video, then do the assignment from your packet.</p>
+  <div class="weeks">${Array.from({ length: 12 }, (_, w) => { const a = w * 2 + 1, b = a + 1, d = DONE[a] && DONE[b]; return `<a class="wk${d ? " done" : ""}" href="#/t/${DONE[a] ? b : a}"><small>Week ${w + 1}</small><b>${esc(TOPICS[a - 1][0])}</b><b>${esc(TOPICS[b - 1][0])}</b></a>`; }).join("")}</div>
   <h2 class="sec">Diploma in Interior Design</h2><div class="tlist">${TOPICS.slice(0, 21).map(row).join("")}</div>
   <h2 class="sec">Advanced Diploma</h2><div class="tlist">${TOPICS.slice(21).map((t, i) => row(t, i + 21)).join("")}</div>`;
 };
@@ -4512,8 +4780,10 @@ V.t = function (a) {
   const n = Math.max(1, Math.min(TOPICS.length, +a[0] || 1)), t = TOPICS[n - 1], paras = t[1].split("|");
   const ids = practiceFor(n), adv = n > 21;
   return `<a class="bk" href="#/">${ic("back")} All topics</a>
-  <article class="topic"><p class="eyebrow">${adv ? "Advanced Diploma" : "Diploma"} · Topic ${n} of ${TOPICS.length}</p><h1>${esc(t[0])}</h1>
+  <article class="topic"><p class="eyebrow">${adv ? "Advanced Diploma" : "Diploma"} · Week ${week(n)} · Topic ${n} of ${TOPICS.length}</p><h1>${esc(t[0])}</h1>
   <div class="card prose"><h3>From the course syllabus</h3>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}${t[2] ? `<p class="note"><b>NOTE:</b> ${esc(NOTE)}</p>` : ""}</div>
+  ${NOTES[n] ? `<div class="card"><h3>Key points</h3><ul class="kp">${NOTES[n].points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+  <div class="card tryit"><h3>Try this at home</h3><p>${esc(NOTES[n].try)}</p></div>` : ""}
   <div class="card"><h3>Your assignment</h3><p>The assignment for this topic is in your assignment packet. Watch the packet videos in <a href="#/assign">Assignments</a>.</p></div>
   <h2 class="sec">Practise in 3D</h2><p class="muted">Open a room, turn it around, and draw it on paper.</p>
   <div class="dgrid">${ids.map(dcard).join("")}</div>
