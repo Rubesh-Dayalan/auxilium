@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auxilium · Interior Design Course</title>
+<meta name="description" content="Auxilium School of Interior Design, Egmore, Chennai. Learn interior design online in English, Tamil or Hindi.">
+<meta name="theme-color" content="#1C1410">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F4EE;--ink:#1C1915;--muted:#7A726A;--line:#E6DDD2;--dark:#1C1410;--gold:#E9C58F;--acc:#EA6A2A;--acc2:#C9531A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Tamil","Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ta] body{font-family:"Noto Sans Tamil",Inter,system-ui,sans-serif}
+html[lang=hi] body{font-family:"Noto Sans Devanagari",Inter,system-ui,sans-serif}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 0%,#4a2e1c 0%,#24170f 45%,#140e0a 100%);color:#F4EDE3;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px}
+@media(min-width:900px){.hero{min-height:100vh;padding:56px}}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .k{position:relative;font:600 11px/1 Inter,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.hero h2{position:relative;font:italic 500 clamp(28px,4.2vw,48px)/1.08 "Cormorant Garamond",serif;margin-top:10px}
+.hero p{position:relative;color:#CDBFAF;margin-top:10px;max-width:420px;font-size:15px}
+.side{display:flex;flex-direction:column;padding:22px 22px 28px;max-width:520px;width:100%;margin:0 auto}
+@media(min-width:900px){.side{justify-content:center;padding:56px}}
+.top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}.top>div:nth-child(2){flex:1 1 auto;white-space:nowrap}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#2a1d14,#120c08);color:var(--gold);display:grid;place-items:center;font:600 24px "Cormorant Garamond",serif;flex:none}
+.top b{display:block;font-weight:600;font-size:15px}.top small{color:var(--muted);font-size:13px}
+.langs{margin-left:auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;font:inherit;font-size:13px;padding:7px 11px;border-radius:999px;color:var(--ink);cursor:pointer;min-height:34px}
+.langs button[aria-pressed=true]{background:var(--dark);color:#fff}
+.card{margin-top:28px}
+h1{font:600 clamp(30px,6vw,40px)/1.1 "Cormorant Garamond",serif;letter-spacing:-.01em}
+html[lang=ta] h1,html[lang=hi] h1{font-family:inherit;font-weight:600;font-size:clamp(24px,5vw,30px);line-height:1.3}
+.sub{color:var(--muted);margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
+.phone{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.phone:focus-within,.otp input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #ea6a2a22}
+.phone span{padding:0 4px 0 16px;color:var(--muted);font-weight:500}
+.phone input{flex:1;border:0;outline:0;font:500 18px Inter,sans-serif;padding:15px 14px 15px 6px;background:none;letter-spacing:.04em;min-width:0}
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.otp input{width:100%;text-align:center;font:600 22px Inter,sans-serif;padding:13px 0;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--dark);color:#fff;font:600 16px inherit;font-family:inherit;padding:16px;cursor:pointer;min-height:52px}
+.btn[disabled]{opacity:.55;cursor:default}
+.link{background:none;border:0;color:var(--acc2);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.err{color:#B3261E;font-size:14px;margin-top:10px;min-height:20px}
+.demo{margin-top:14px;background:#FFF1E8;color:#8a3d12;border-radius:12px;padding:10px 14px;font-size:14px}
+.foot{color:var(--muted);font-size:12.5px;margin-top:28px}
+.spin{width:18px;height:18px;border:2.5px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.load{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;z-index:9}
+.load.on{display:flex}
+.bar{width:min(280px,80vw);height:6px;background:#EADFD3;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:22px 0 4px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.gwrap{display:flex;justify-content:center;min-height:44px;margin-top:24px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;color:#6B5B4C;text-decoration:underline;text-decoration-color:rgba(107,91,76,.35);text-underline-offset:3px;font-weight:500;padding:6px;font-size:14px}
+.wa:hover{color:#2A2017}
+.wa svg{width:17px;height:17px;color:#1F6B47}
+.dk{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;background:radial-gradient(120% 90% at 80% 0%,#4a2e1c 0%,#24170f 45%,#140e0a 100%);padding:20px}
+.dk-side{display:flex;flex-direction:column;gap:6px;max-width:260px;color:#F4EDE3}.dk-side b{font:600 26px "Cormorant Garamond",serif;margin-top:10px}.dk-side span{color:#CDBFAF;font-size:14px}
+.dk-side p{font:italic 500 30px/1.15 "Cormorant Garamond",serif;margin-top:18px}.dk-side .wa{margin-top:26px}.dk-side small{color:#9c8b79;margin-top:12px;letter-spacing:.08em}
+.dk-phone{height:min(900px,calc(100vh - 40px));aspect-ratio:430/900;max-width:440px;border-radius:30px;overflow:hidden;background:#F8F4EE;box-shadow:0 40px 90px -30px #000,0 0 0 10px #0d0906,0 0 0 11px #3a2a1e}
+.dk-phone iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:1000px){.dk-side{display:none}}
+
+/* ---- public landing page (shown before sign-in) ---- */
+.ld{background:var(--bg);color:var(--ink)}
+.ld a{color:inherit}
+.ld-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(18px,calc((100% - 1160px)/2));background:rgba(248,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ld-nav .logo{width:38px;height:38px;font-size:21px;border-radius:10px}
+.ld-nav b{font-weight:600;font-size:15px;display:block;line-height:1.2}.ld-nav small{color:var(--muted);font-size:12px}
+.ld-nav .sp{flex:1}
+.ld-login{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.ld-in{max-width:1160px;margin:0 auto;padding:0 18px}
+.ld-hero{background:radial-gradient(120% 90% at 85% 0%,#4a2e1c 0%,#24170f 48%,#140e0a 100%);color:#F4EDE3;overflow:hidden}
+.ld-hero .ld-in{display:grid;gap:28px;padding-top:36px;padding-bottom:40px}
+@media(min-width:900px){.ld-hero .ld-in{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:72px;padding-bottom:80px;gap:56px}}
+.ld-k{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.24em;color:var(--gold)}
+.ld-hero h1{font:600 clamp(36px,6.4vw,64px)/1.02 "Cormorant Garamond",serif;margin-top:14px;letter-spacing:-.01em}
+.ld-hero h1 i{font-weight:500;color:var(--gold)}
+.ld-hero p.lead{color:#D9CCBC;font-size:clamp(16px,2.2vw,18px);margin-top:16px;max-width:560px}
+.ld-offer{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:22px;padding:12px 16px;border:1px solid rgba(233,197,143,.35);border-radius:14px;background:rgba(233,197,143,.07)}
+.ld-offer span{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.ld-offer s{color:#9c8b79;font-size:15px}.ld-offer b{font:700 30px/1 "Cormorant Garamond",serif;color:#fff}.ld-offer em{font-style:normal;color:#CDBFAF;font-size:14px}
+.ld-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;border:0;border-radius:14px;padding:17px 26px;background:linear-gradient(180deg,#F0CF98,#C99A55);color:#1c120b;font:700 17px inherit;font-family:inherit;cursor:pointer;box-shadow:0 14px 34px -14px rgba(233,197,143,.6);min-height:56px}
+.ld-cta:hover{filter:brightness(1.05)}
+.ld-note{color:#B9AA98;font-size:13.5px;margin-top:10px}
+.ld-pic{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -26px #000;border:1px solid rgba(233,197,143,.25);aspect-ratio:4/3;background:#2a1d14}
+.ld-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-pic figcaption{position:absolute;left:14px;bottom:14px;background:rgba(20,14,10,.78);color:#F4EDE3;font-size:12.5px;padding:7px 12px;border-radius:999px}
+.ld-sec{padding:56px 0}
+@media(min-width:900px){.ld-sec{padding:84px 0}}
+.ld-sec h2{font:600 clamp(30px,4.4vw,44px)/1.08 "Cormorant Garamond",serif;max-width:720px}
+.ld-sec h2 i{font-weight:500;color:var(--acc2)}
+.ld-sec p.sub2{color:var(--muted);margin-top:10px;max-width:620px}
+.ld-feats{display:grid;gap:14px;margin-top:28px}
+@media(min-width:640px){.ld-feats{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.ld-feats{grid-template-columns:repeat(4,1fr)}}
+.ld-feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.ld-feat .n{font:700 34px/1 "Cormorant Garamond",serif;color:var(--acc2)}
+.ld-feat b{display:block;font-size:16px;margin-top:10px}
+.ld-feat p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.ld-rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+@media(min-width:900px){.ld-rooms{grid-template-columns:repeat(4,1fr);gap:14px}}
+.ld-rooms figure{border-radius:16px;overflow:hidden;background:#EFE7DC;aspect-ratio:4/3;margin:0}
+.ld-rooms img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-dark{background:#1C1410;color:#F4EDE3}
+.ld-dark h2 i{color:var(--gold)}
+.ld-steps{display:grid;gap:14px;margin-top:28px;counter-reset:st}
+@media(min-width:900px){.ld-steps{grid-template-columns:repeat(3,1fr)}}
+.ld-step{border:1px solid rgba(233,197,143,.22);border-radius:18px;padding:20px;background:rgba(255,255,255,.03)}
+.ld-step:before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1c120b;font-weight:700}
+.ld-step b{display:block;margin-top:12px;font-size:16px}.ld-step p{color:#CDBFAF;font-size:14.5px;margin-top:6px}
+.ld-price{display:grid;gap:22px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+@media(min-width:900px){.ld-price{grid-template-columns:1fr 1fr;padding:36px;align-items:center}}
+.ld-price .big{font:700 clamp(44px,7vw,60px)/1 "Cormorant Garamond",serif}
+.ld-price s{color:var(--muted);font-size:18px;margin-right:8px}
+.ld-price .inst{font-weight:600;color:var(--acc2);margin-top:8px}
+.ld-price ul{list-style:none;padding:0;display:grid;gap:10px}
+.ld-price li{display:flex;gap:10px;font-size:15px}.ld-price li:before{content:"✓";color:#1F6B47;font-weight:700}
+.ld-price .ld-cta{margin-top:18px;background:var(--dark);color:#fff;box-shadow:none}
+.ld-foot{padding:36px 0 110px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media(min-width:900px){.ld-foot{padding-bottom:40px}}
+.ld-foot .wa{justify-content:flex-start;margin:0 0 12px;padding:6px 0}
+.ld-foot a.pl{color:var(--muted)}
+.ld-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(28,20,16,.96);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.ld-bar.on{transform:none}
+.lead{margin-top:22px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(233,197,143,.3);max-width:460px}
+.lead h3{font:600 22px/1.2 "Cormorant Garamond",serif;color:#fff}.lead p.s{color:#CDBFAF;font-size:14px;margin-top:4px}
+.lead label{display:block;margin-top:12px;font-size:13px;color:#E8DCCB}
+.lead input{display:block;width:100%;margin-top:5px;padding:13px 14px;border-radius:12px;border:1px solid rgba(233,197,143,.4);background:#fff;color:#1C1915;font:16px inherit;font-family:inherit;min-height:48px}
+.lead input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lead .ld-cta{width:100%;margin-top:14px}
+.lead .err{color:#FFB4A0;font-size:13.5px;margin-top:8px;min-height:1px}
+.lead .ok{color:#fff;font-size:15px}.lead .ok b{display:block;font:600 22px/1.25 "Cormorant Garamond",serif;margin-bottom:6px}
+.lead .fine{color:#9c8b79;font-size:12px;margin-top:10px}
+.wa2{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;min-height:50px;border-radius:14px;background:#1F8A55;color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;max-width:460px}
+.wa2 svg{width:20px;height:20px}
+.ld-bar.on.nb{transform:translateY(110%)}
+.iab{position:fixed;inset:0;z-index:20;background:rgba(10,7,5,.72);display:flex;align-items:flex-end;justify-content:center}
+.iab[hidden],#iabOpen[hidden],.lead [hidden]{display:none!important}
+.iab>div{background:#FBF7F1;color:#1C1915;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.iab h3{font:600 24px/1.2 "Cormorant Garamond",serif}.iab p{color:#5E554C;font-size:15px;margin-top:8px}
+.iab .ld-cta{width:100%;margin-top:16px}.iab .alt{display:block;width:100%;margin-top:10px;background:none;border:1px solid #D9CCBC;border-radius:14px;min-height:50px;font:600 15px inherit;font-family:inherit;color:#3A2E24;cursor:pointer}
+.iab ol{margin:10px 0 0 18px;color:#3A2E24;font-size:15px}
+
+.ld-bar div{flex:1;color:#F4EDE3;font-size:13px;line-height:1.3}.ld-bar div b{display:block;font-size:16px}
+.ld-bar .ld-cta{margin:0;padding:12px 18px;min-height:46px;font-size:15px}
+@media(min-width:900px){.ld-bar{display:none}}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;margin-bottom:6px;text-align:left}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ld" id="land" hidden>
+<header class="ld-nav"><div class="logo">A</div><div><b>Auxilium</b><small>School of Interior Design · since 1989</small></div><span class="sp"></span><button class="ld-login" type="button" data-go>Log in</button></header>
+<section class="ld-hero"><div class="ld-in">
+ <div>
+  <p class="ld-k">SINCE 1989 · EGMORE, CHENNAI</p>
+  <h1>Become an interior designer. <i>Learn from home.</i></h1>
+  <p class="lead">A 4-month diploma — finish sooner at your own pace. Study the Auxilium syllabus topic by topic, do your assignment packets, practise with draw-along tutorials and explore 1,344 homes in 3D.</p>
+  <div class="ld-offer"><span>CHRISTMAS &amp; NEW YEAR OFFER</span><s>₹21,999</s><b>₹19,500</b><em>or 2 instalments of ₹10,000</em></div>
+  <div><button class="ld-cta" type="button" data-go>Start the free 15-minute demo</button></div>
+  <p class="ld-note">Sign in with Google · no payment needed · everything opens for 15 minutes</p>
+
+  <form class="lead" id="lead" novalidate>
+   <div id="leadF"><h3>Get a free call back</h3><p class="s">Leave your number. The school will call you with the course details.</p>
+   <label>Your name<input id="lnName" maxlength="60" autocomplete="name" required></label>
+   <label>Mobile number<input id="lnPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile" required></label>
+   <button class="ld-cta" type="submit" id="lnGo">Call me back</button><p class="err" id="lnErr" role="alert"></p>
+   <p class="fine">Only Auxilium will use your number, to tell you about the course.</p></div>
+   <div class="ok" id="leadOk" hidden><b>Thank you!</b>The school will call you soon. You can also message us on WhatsApp right now.</div>
+  </form>
+  <a class="wa2" id="waHero" href="https://wa.me/919962998698?text=Hi%2C%20I%20saw%20your%20ad.%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Chat with us on WhatsApp</span></a>
+ </div>
+ <figure class="ld-pic"><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/villa-luxury-1.jpg" alt="A modern two-storey villa from the course's 3D design library" loading="eager"><figcaption>From the 3D design library</figcaption></figure>
+</div></section>
+<section class="ld-sec"><div class="ld-in">
+ <h2>Everything you need to <i>start designing</i></h2>
+ <p class="sub2">Built by a school that has trained interior designers in Chennai for over 35 years.</p>
+ <div class="ld-feats">
+  <div class="ld-feat"><div class="n">21</div><b>Syllabus topics</b><p>The Auxilium Diploma syllabus, explained topic by topic.</p></div>
+  <div class="ld-feat"><div class="n">126</div><b>Draw-along tutorials</b><p>Plans, elevations and views, drawn step by step with pencil and paper.</p></div>
+  <div class="ld-feat"><div class="n">1,344</div><b>Homes in 3D</b><p>Open real rooms, walk through them and rearrange them your way.</p></div>
+  <div class="ld-feat"><div class="n">10</div><b>Assignment packets</b><p>Draw on paper, upload a photo, and get your work checked.</p></div>
+ </div>
+ <div class="ld-rooms">
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/living-japandi-6.jpg" alt="Japandi living room" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/kitchen-mediterranean-5.jpg" alt="Mediterranean kitchen" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/bedroom-mediterranean-0.jpg" alt="Bedroom with a patterned rug" loading="lazy"></figure>
+  <figure><img src="https://axvqnsgxxgcweqhjiwjc.supabase.co/storage/v1/object/public/gallery/office-artdeco-3.jpg" alt="Art deco home office" loading="lazy"></figure>
+ </div>
+</div></section>
+<section class="ld-sec ld-dark"><div class="ld-in">
+ <h2>How the <i>free demo</i> works</h2>
+ <div class="ld-steps">
+  <div class="ld-step"><b>Sign in with Google</b><p>One tap. No form to fill, no payment.</p></div>
+  <div class="ld-step"><b>Explore for 15 minutes</b><p>The syllabus, draw-alongs and the 3D studio are all open.</p></div>
+  <div class="ld-step"><b>Decide</b><p>Join the course, or keep Unit 1 free for as long as you like.</p></div>
+ </div>
+ <button class="ld-cta" type="button" data-go>Start the free demo</button>
+</div></section>
+<section class="ld-sec"><div class="ld-in">
+ <h2>One fee. <i>The full diploma.</i></h2>
+ <div class="ld-price">
+  <div><p class="ld-k" style="color:var(--acc2)">CHRISTMAS &amp; NEW YEAR OFFER</p><p style="margin-top:10px"><s>₹21,999</s><span class="big">₹19,500</span></p><p class="inst">or pay in 2 instalments of ₹10,000</p>
+   <button class="ld-cta" type="button" data-go>Try it free first</button></div>
+  <ul><li>4-month diploma with a certificate — go faster if you like</li><li>All 21 syllabus topics and 10 assignment packets</li><li>126 draw-along tutorials</li><li>1,344 homes to explore in 3D</li><li>Design assignments, marked by the school</li></ul>
+ </div>
+</div></section>
+<footer class="ld-foot"><div class="ld-in">
+ <a class="wa" id="waq2" href="https://wa.me/919962998698?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Questions? Chat with us on WhatsApp</span></a>
+ <p>Auxilium School of Interior Design · D-8 Halls Towers, 56 Halls Road, Egmore, Chennai 600008 · <a href="tel:+919962998698">+91 99629 98698</a></p>
+ <p style="margin-top:8px"><a class="pl" href="privacy.html">Privacy policy</a></p>
+</div></footer>
+<div class="ld-bar" id="ldbar"><div><b>₹19,500</b>or 2 × ₹10,000 · try free first</div><button class="ld-cta" type="button" data-go>Start free demo</button></div>
+</div>
+<div class="iab" id="iab" hidden role="dialog" aria-modal="true" aria-labelledby="iabT"><div>
+ <h3 id="iabT">Open in your browser to sign in</h3>
+ <p>Google sign-in doesn't work inside Instagram or Facebook. Open this page in Chrome or Safari to start the free demo.</p>
+ <a class="ld-cta" id="iabOpen" href="#">Open in Chrome</a>
+ <div id="iabHow"><p>If that doesn't open, tap <b>⋯</b> or <b>⋮</b> at the top right, then <b>Open in external browser</b>.</p></div>
+ <button class="alt" type="button" id="iabCall">Request a call back instead</button>
+ <button class="alt" type="button" id="iabX">Close</button>
+</div></div>
+<div class="wrap" id="login" hidden>
+  <div class="hero">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9C58F" stroke-width="1"><path d="M0 0L170 90H430L600 0M170 90V280M430 90V280M0 400L170 280H430L600 400M170 280H430"/><path d="M240 120H360V200H240ZM300 120V200M240 160H360" stroke-opacity=".8"/><path d="M500 40V95M485 110L500 95L515 110Z"/><path d="M250 300H350V318H250Z" stroke-opacity=".7"/></svg>
+    <div class="k">AUXILIUM DIPLOMA</div>
+    <h2 data-t="tag">Spaces that feel like home.</h2>
+    <p data-t="pitch">Learn interior design step by step — lessons, drawings, 3D rooms and practice, in English, தமிழ் or हिन्दी.</p>
+  </div>
+  <div class="side">
+    <div class="top"><div class="logo">A</div><div><b>Auxilium</b><small data-t="school">School of Interior Design</small></div>
+      <div class="langs" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ta">தமிழ்</button><button data-l="hi">हिन्दी</button></div></div>
+    <div class="card" id="gcard">
+      <button class="back" type="button" id="toLand">← About the course</button>
+      <h1 data-t="t1">Log in to start learning</h1>
+      <p class="sub" data-t="sg">Continue with your Google account. It takes a few seconds.</p>
+      <div class="gwrap" id="gbtn"></div><p class="err" id="eg" role="alert"></p>
+    </div>
+    <form class="card hide" id="s1" novalidate>
+      <h1 data-t="t1">Log in to start learning</h1>
+      <p class="sub" data-t="s1">Use your mobile number. We'll send you a 6-digit code.</p>
+      <label for="ph" data-t="ph">Mobile number</label>
+      <div class="phone"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210"></div>
+      <p class="err" id="e1" role="alert"></p>
+      <button class="btn" id="b1" type="submit"><span data-t="send">Send code</span></button>
+    </form>
+    <form class="card hide" id="s2" novalidate>
+      <h1 data-t="t2">Enter the code</h1>
+      <p class="sub" id="sent"></p>
+      <label data-t="code">6-digit code</label>
+      <div class="otp" id="otp"></div>
+      <p class="demo" id="demo" hidden data-t="demo">Demo: the code is 123456</p>
+      <p class="err" id="e2" role="alert"></p>
+      <button class="btn" id="b2" type="submit"><span data-t="go">Log in</span></button>
+      <div class="row"><button class="link" type="button" id="chg" data-t="chg">Change number</button><button class="link" type="button" id="rs" data-t="rs">Resend code</button></div>
+    </form>
+    <a class="wa" id="waq" href="https://wa.me/919962998698?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Auxilium%20interior%20design%20course." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg><span data-t="waq">Ask on WhatsApp</span></a>
+    <p class="foot" data-t="foot">Auxilium School of Interior Design · Egmore, Chennai · since 1989</p>
+  </div>
+</div>
+<div class="load" id="load"><div class="logo">A</div><p id="lt" data-t="open">Opening your course…</p><div class="bar"><i id="pb"></i></div><button class="btn hide" id="retry" style="max-width:240px" data-t="retry">Try again</button></div>
+<script>
+{
+const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
+const VER = "sb55befd4e", PARTS = 1, TOTAL = 8045357;
+const AK = "auxilium.auth.v1", LK = "auxilium.lang.v1", PK = "auxilium.profile.v1";
+const T = {
+ en:{},
+ ta:{sg:"உங்கள் Google கணக்குடன் தொடருங்கள். சில வினாடிகளே ஆகும்.",g_load:"Google உள்நுழைவு ஏற்றப்படவில்லை. இணையத்தைச் சரிபார்த்து பக்கத்தை மீண்டும் ஏற்றவும், அல்லது WhatsApp-இல் கேளுங்கள்.",or:"அல்லது",waq:"கேள்விகளா? WhatsApp-இல் எங்களுடன் பேசுங்கள்",g_fail:"Google உள்நுழைவு வேலை செய்யவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது மொபைல் எண்ணைப் பயன்படுத்தவும்.",tag:"வீடு போல் உணரும் இடங்கள்.",pitch:"உள்ளரங்க வடிவமைப்பை படிப்படியாகக் கற்றுக்கொள்ளுங்கள் — பாடங்கள், வரைபடங்கள், 3D அறைகள், பயிற்சி — English, தமிழ் அல்லது हिन्दी யில்.",school:"உள்ளரங்க வடிவமைப்புப் பள்ளி",t1:"கற்கத் தொடங்க உள்நுழையவும்",s1:"உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள். 6 இலக்க குறியீட்டை அனுப்புவோம்.",ph:"மொபைல் எண்",send:"குறியீட்டை அனுப்பு",t2:"குறியீட்டை உள்ளிடவும்",code:"6 இலக்க குறியீடு",demo:"டெமோ: குறியீடு 123456",go:"உள்நுழை",chg:"எண்ணை மாற்று",rs:"மீண்டும் அனுப்பு",foot:"ஆக்சிலியம் உள்ளரங்க வடிவமைப்புப் பள்ளி · எழும்பூர், சென்னை · 1989 முதல்",open:"உங்கள் பாடநெறி திறக்கிறது…",retry:"மீண்டும் முயற்சி",sent:"+91 {p} க்கு அனுப்பப்பட்டது",
+  bad_phone:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.",bad_code:"குறியீடு தவறு. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",expired:"குறியீடு காலாவதியானது. மீண்டும் அனுப்பு என்பதைத் தட்டவும்.",too_many:"பல முறை தவறு. சில நிமிடங்கள் கழித்து புதிய குறியீட்டைப் பெறவும்.",wait:"புதிய குறியீட்டுக்கு சில வினாடிகள் காத்திருக்கவும்.",offline:"இணைய இணைப்பு இல்லை. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",fail:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",loadfail:"பாடநெறியைத் திறக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."},
+ hi:{sg:"अपने Google अकाउंट से आगे बढ़ें। बस कुछ सेकंड लगेंगे।",g_load:"Google साइन-इन लोड नहीं हुआ। इंटरनेट जाँचकर पेज फिर से लोड करें, या WhatsApp पर पूछें।",or:"या",waq:"सवाल हैं? WhatsApp पर हमसे बात करें",g_fail:"Google साइन-इन नहीं हुआ। फिर से कोशिश करें या मोबाइल नंबर इस्तेमाल करें।",tag:"ऐसी जगहें जो घर जैसी लगें।",pitch:"इंटीरियर डिज़ाइन कदम-दर-कदम सीखें — पाठ, ड्रॉइंग, 3D कमरे और अभ्यास — English, தமிழ் या हिन्दी में।",school:"स्कूल ऑफ़ इंटीरियर डिज़ाइन",t1:"पढ़ाई शुरू करने के लिए लॉग इन करें",s1:"अपना मोबाइल नंबर डालें। हम आपको 6 अंकों का कोड भेजेंगे।",ph:"मोबाइल नंबर",send:"कोड भेजें",t2:"कोड डालें",code:"6 अंकों का कोड",demo:"डेमो: कोड 123456 है",go:"लॉग इन करें",chg:"नंबर बदलें",rs:"कोड फिर भेजें",foot:"ऑक्सिलियम स्कूल ऑफ़ इंटीरियर डिज़ाइन · एग्मोर, चेन्नई · 1989 से",open:"आपका कोर्स खुल रहा है…",retry:"फिर कोशिश करें",sent:"+91 {p} पर भेजा गया",
+  bad_phone:"सही 10 अंकों का मोबाइल नंबर डालें।",bad_code:"कोड गलत है। जाँचकर फिर से कोशिश करें।",expired:"कोड की समय-सीमा खत्म हो गई। 'कोड फिर भेजें' दबाएँ।",too_many:"बहुत बार गलत कोड। कुछ मिनट बाद नया कोड लें।",wait:"नया कोड माँगने से पहले कुछ सेकंड रुकें।",offline:"आप ऑफ़लाइन हैं। इंटरनेट जाँचकर फिर कोशिश करें।",fail:"कुछ गड़बड़ हो गई। फिर से कोशिश करें।",loadfail:"कोर्स नहीं खुल पाया। इंटरनेट जाँचकर फिर कोशिश करें।"}
+};
+const EN = {sg:"Continue with your Google account. It takes a few seconds.",g_load:"Google sign-in couldn't load. Check your internet and reload the page, or ask us on WhatsApp.",or:"or",waq:"Questions? Chat with us on WhatsApp",g_fail:"Google sign-in didn't work. Please try again or use your mobile number.",sent:"Sent to +91 {p}",bad_phone:"Enter a valid 10-digit mobile number.",bad_code:"That code is not right. Please check and try again.",expired:"This code has expired. Tap Resend code.",too_many:"Too many wrong tries. Please wait a few minutes and get a new code.",wait:"Please wait a few seconds before asking for a new code.",offline:"You're offline. Check your internet and try again.",fail:"Something went wrong. Please try again.",loadfail:"The course couldn't open. Check your internet and try again."};
+const $ = (i) => document.getElementById(i);
+const ls = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} } };
+let lang = ls.get(LK); lang = lang === "ta" || lang === "hi" ? lang : "en";
+const enText = {}; document.querySelectorAll("[data-t]").forEach((e) => { enText[e.dataset.t] = e.textContent; });
+const tr = (k) => (T[lang][k] || EN[k] || enText[k] || k);
+function setLang(l){ lang = l; ls.set(LK, l); document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = tr(e.dataset.t); });
+  document.querySelectorAll("[data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (phone) $("sent").textContent = tr("sent").replace("{p}", fmt(phone)); }
+document.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => setLang(b.dataset.l));
+const fmt = (p) => p.slice(0,5) + " " + p.slice(5);
+const clean = (v) => { let d = String(v).replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d[0] === "0") d = d.slice(1); return d; };
+
+async function api(action, data, ms){
+  if (navigator.onLine === false) throw Object.assign(new Error("offline"), { code: "offline" });
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 20000);
+  try { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ action }, data)), signal: c.signal });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || j.error) throw Object.assign(new Error("x"), { code: (j && j.error) || "fail", status: r.status });
+    return j;
+  } catch (e) { if (!e.code) e.code = e.name === "AbortError" ? "offline" : "offline"; throw e; } finally { clearTimeout(t); }
+}
+const errMsg = (e) => tr({ no_code: "expired" }[e.code] || (EN[e.code] ? e.code : "fail"));
+
+/* replace this browser's course data with the saved copy from the server */
+function restore(data, uid){
+  const keep = {}; [AK, LK].forEach((k) => { const v = ls.get(k); if (v != null) keep[k] = v; });
+  const ks = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("auxilium.") === 0) ks.push(k); } } catch (e) {}
+  ks.forEach((k) => { if (!(k in keep)) ls.del(k); });
+  Object.keys(data || {}).forEach((k) => { if (k.indexOf("auxilium.") === 0 && k !== AK && typeof data[k] === "string") ls.set(k, data[k]); });
+  if (keep[LK] && !(data && data[LK])) ls.set(LK, keep[LK]);
+  pinDevice(uid);
+}
+function pinDevice(uid){ let p = {}; try { p = JSON.parse(ls.get(PK) || "{}") || {}; } catch (e) {} if (p.device !== uid) { p.device = uid; ls.set(PK, JSON.stringify(p)); } }
+
+
+/* ---- metrics: anonymous visitor id kept outside the auxilium.* namespace (restore() wipes that) ---- */
+const VK = "aux_vid";
+let vid = ls.get(VK); if (!vid) { vid = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); ls.set(VK, vid); }
+function track(ev, meta){ try { fetch(API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ action: "track", ev, device: vid, path: location.pathname, ref: (location.search || "").slice(0, 150) + (document.referrer ? " | " + document.referrer.slice(0, 140) : ""), meta: meta || {} }) }).catch(() => {}); } catch (e) {} }
+try { if (!sessionStorage.getItem("aux_seen")) { sessionStorage.setItem("aux_seen", "1"); track("visit"); } } catch (e) { track("visit"); }
+$("waq").addEventListener("click", () => track("wa_click", { from: "login" }));
+/* ---- call-back form, WhatsApp, and Instagram/Facebook in-app browsers (Google blocks sign-in there) ---- */
+{
+const ua = navigator.userAgent || "";
+const IAB = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads/i.test(ua);
+const isAndroid = /Android/i.test(ua);
+const lead = $("lead"), lnErr = $("lnErr"), lnGo = $("lnGo");
+lead.addEventListener("submit", async (e) => {
+  e.preventDefault(); lnErr.textContent = "";
+  const name = $("lnName").value.trim(); let ph = $("lnPhone").value.replace(/[^0-9+]/g, "");
+  const d = ph.replace(/^\+?91/, "").replace(/^0/, "");
+  if (name.length < 2) { lnErr.textContent = "Please enter your name."; $("lnName").focus(); return; }
+  if (!/^[6-9][0-9]{9}$/.test(d)) { lnErr.textContent = "Please enter a valid 10-digit mobile number."; $("lnPhone").focus(); return; }
+  lnGo.disabled = true; lnGo.textContent = "Sending…";
+  const src = (location.search || "").slice(0, 120) + (IAB ? " · in-app" : "");
+  try {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 20000);
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
+      body: JSON.stringify({ action: "ticket_create", device: vid, name, phone: d, course: "Website call-back",
+        question: "CALL-BACK REQUEST from learn.ab12.in. Please call " + name + " on " + d + ". Source: " + (src || "direct") }) });
+    clearTimeout(t); const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.id) throw new Error("x");
+    track("enrol_click", { from: "callback" });
+    try { localStorage.setItem("aux_lead", "1"); } catch (er) {}
+    $("leadF").hidden = true; $("leadOk").hidden = false;
+  } catch (er) {
+    lnGo.disabled = false; lnGo.textContent = "Call me back";
+    lnErr.textContent = "Couldn't send. Check your internet and try again, or message us on WhatsApp.";
+  }
+});
+try { if (localStorage.getItem("aux_lead") === "1") { $("leadF").hidden = true; $("leadOk").hidden = false; } } catch (e) {}
+["waHero", "waq2"].forEach((id) => { const a = $(id); if (a) a.addEventListener("click", () => track("wa_click", { from: id })); });
+try { const bar = $("ldbar"); const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach((x) => { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); bar.classList.toggle("nb", seen.size > 0); }); [lead, $("waHero")].forEach((el) => el && io.observe(el)); } catch (e) {}
+const sheet = $("iab");
+const url = location.href.split("#")[0];
+$("iabOpen").href = isAndroid ? "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end" : url;
+if (!isAndroid) { $("iabOpen").hidden = true; $("iabT").textContent = "Open in Safari to sign in"; }
+$("iabX").addEventListener("click", () => { sheet.hidden = true; });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.hidden = true; });
+$("iabCall").addEventListener("click", () => { sheet.hidden = true; lead.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => { try { $("lnName").focus(); } catch (e) {} }, 400); });
+if (IAB) document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); sheet.hidden = false; track("offer_view", { from: "inapp_sheet" }); }, true);
+}
+
+
+/* ---- Google sign-in ---- */
+const GCID = "272085409471-u1co4rksrt85bu52t2p9l395v8u60utc.apps.googleusercontent.com";
+function signedIn(r){
+  ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, email: r.email || "", at: r.data_at || "" }));
+  restore(r.data || {}, r.uid); openApp(); }
+async function onGoogle(resp){ $("eg").textContent = "";
+  try { const r = await api("google_login", { id_token: resp.credential, device: vid }); signedIn(r); }
+  catch (er) { $("eg").textContent = tr("g_fail"); } }
+function gInit(){ if (!window.google || !google.accounts || !google.accounts.id || GCID.indexOf("__") === 0) return false;
+  google.accounts.id.initialize({ client_id: GCID, callback: onGoogle, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true });
+  const w = Math.min(400, Math.max(220, $("gbtn").clientWidth || 320));
+  google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", width: w, locale: lang === "en" ? "en" : lang });
+  return true; }
+function gFail(){ $("eg").textContent = tr("g_load"); }
+function gLoad(){ if (GCID.indexOf("__") === 0) { gFail(); return; }
+  const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.defer = true;
+  sc.onload = () => { if (!gInit()) gFail(); }; sc.onerror = gFail; document.head.appendChild(sc); }
+
+function showLogin(){ $("land").hidden = true; $("login").hidden = false; gLoad(); try { scrollTo(0, 0); } catch (e) {} }
+function showStart(){
+  let seen = false; try { seen = location.hash === "#login" || sessionStorage.getItem("aux_ld") === "1"; } catch (e) {}
+  if (seen) { showLogin(); return; }
+  showLand();
+}
+function showLand(){ $("login").hidden = true; $("land").hidden = false; try { scrollTo(0, 0); } catch (e) {} }
+document.querySelectorAll("#land [data-go]").forEach((b) => b.addEventListener("click", () => { try { sessionStorage.setItem("aux_ld", "1"); } catch (e) {} showLogin(); }));
+{ const bar = $("ldbar"); const onS = () => bar.classList.toggle("on", !$("land").hidden && scrollY > 520); addEventListener("scroll", onS, { passive: true }); }
+$("waq2").addEventListener("click", () => track("wa_click", { from: "landing" }));
+$("toLand").addEventListener("click", showLand);
+/* ---- login steps ---- */
+let phone = "";
+const boxes = [];
+for (let i = 0; i < 6; i++) { const x = document.createElement("input"); x.type = "tel"; x.inputMode = "numeric"; x.maxLength = 6; x.autocomplete = i ? "off" : "one-time-code"; x.setAttribute("aria-label", "Digit " + (i + 1)); $("otp").appendChild(x); boxes.push(x); }
+boxes.forEach((x, i) => {
+  x.addEventListener("input", () => { const d = x.value.replace(/\D/g, ""); if (d.length > 1) { d.slice(0, 6 - i).split("").forEach((c, j) => boxes[i + j].value = c); const n = Math.min(5, i + d.length); boxes[n].focus(); } else { x.value = d; if (d && i < 5) boxes[i + 1].focus(); } if (code().length === 6) $("s2").requestSubmit(); });
+  x.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !x.value && i) { boxes[i - 1].value = ""; boxes[i - 1].focus(); } });
+});
+const code = () => boxes.map((b) => b.value).join("");
+function busy(b, on){ b.disabled = on; const s = b.querySelector(".spin"); if (on && !s) b.insertAdjacentHTML("afterbegin", '<i class="spin"></i>'); if (!on && s) s.remove(); }
+
+$("s1").onsubmit = async (e) => { e.preventDefault(); const p = clean($("ph").value); $("e1").textContent = "";
+  if (!/^[6-9]\d{9}$/.test(p)) { $("e1").textContent = tr("bad_phone"); $("ph").focus(); return; }
+  busy($("b1"), true);
+  try { const r = await api("otp_send", { phone: p }); phone = p; $("sent").textContent = tr("sent").replace("{p}", fmt(p)); $("demo").hidden = !r.demo;
+    $("s1").classList.add("hide"); $("s2").classList.remove("hide"); boxes.forEach((b) => b.value = ""); $("e2").textContent = ""; boxes[0].focus(); }
+  catch (er) { if (er.code === "wait" && phone === p) { $("s1").classList.add("hide"); $("s2").classList.remove("hide"); boxes[0].focus(); } else $("e1").textContent = errMsg(er); }
+  finally { busy($("b1"), false); } };
+$("s2").onsubmit = async (e) => { e.preventDefault(); if ($("b2").disabled) return; $("e2").textContent = "";
+  if (code().length !== 6) { $("e2").textContent = tr("bad_code"); return; }
+  busy($("b2"), true);
+  try { const r = await api("otp_verify", { phone, code: code() });
+    signedIn(r); }
+  catch (er) { $("e2").textContent = errMsg(er); boxes.forEach((b) => b.value = ""); boxes[0].focus(); }
+  finally { busy($("b2"), false); } };
+$("chg").onclick = () => { $("s2").classList.add("hide"); $("s1").classList.remove("hide"); $("ph").focus(); };
+$("rs").onclick = async () => { $("e2").textContent = ""; try { await api("otp_send", { phone }); boxes.forEach((b) => b.value = ""); boxes[0].focus(); } catch (er) { $("e2").textContent = errMsg(er); } };
+
+/* ---- open the course ---- */
+async function openApp(){
+  $("login").hidden = true; $("load").classList.add("on"); $("retry").classList.add("hide"); $("lt").textContent = tr("open");
+  let got = 0; const parts = [];
+  try {
+    for (let i = 1; i <= PARTS; i++) {
+      const r = await fetch("app-" + VER + "-" + i + ".txt"); if (!r.ok) throw new Error("http " + r.status);
+      if (r.body && r.body.getReader) { const rd = r.body.getReader(), dec = new TextDecoder(); let s = "";
+        for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; s += dec.decode(value, { stream: true }); $("pb").style.width = Math.min(98, got / TOTAL * 100) + "%"; }
+        parts.push(s + dec.decode()); }
+      else { parts.push(await r.text()); $("pb").style.width = (i / PARTS * 100) + "%"; }
+    }
+  } catch (e) { $("lt").textContent = tr("loadfail"); $("retry").classList.remove("hide"); return; }
+  $("pb").style.width = "100%";
+  document.open(); document.write(parts.join("")); document.close();
+}
+/* on a computer the course opens in a phone-width column, so it looks exactly like the mobile version */
+function wide(){ return Math.min(window.innerWidth, screen.width || 9999) >= 760 && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); }
+function frameApp(html){
+  const u = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  document.title = "Auxilium · Interior Design Course";
+  document.body.innerHTML = '<div class="dk"><aside class="dk-side"><div class="logo">A</div><b>Auxilium</b><span data-t="school">' + tr("school") + '</span><p>' + tr("tag") + '</p>'
+    + '<a class="wa" id="dkwa" href="' + $("waq").href + '" target="_blank" rel="noopener"><span data-t="waq">' + tr("waq") + '</span></a><small>learn.ab12.in</small></aside>'
+    + '<div class="dk-phone"><iframe id="appf" title="Auxilium course" src="' + u + '" allow="microphone; camera; clipboard-write; fullscreen"></iframe></div></div>';
+  document.getElementById("dkwa").addEventListener("click", () => track("wa_click", { from: "desktop" }));
+}
+$("retry").onclick = openApp;
+
+/* ---- start ---- */
+setLang(lang);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+(async () => {
+  let a = null; try { a = JSON.parse(ls.get(AK) || "null"); } catch (e) {}
+  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); showStart(); return; }
+  try { const r = await api("sync_load", { uid: a.uid, token: a.token }, 6000);
+    if (r.data && r.data_at && r.data_at > (a.at || "")) { restore(r.data, a.uid); a.at = r.data_at; ls.set(AK, JSON.stringify(a)); } }
+  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); showStart(); return; } }
+  pinDevice(a.uid); openApp();
+})();
+}
+</script>
+</body>
+</html>
