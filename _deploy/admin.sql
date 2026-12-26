@@ -151,3 +151,64 @@ alter table public.wa_messages    enable row level security;
 alter table public.ai_content     enable row level security;
 alter table public.ai_credits_log enable row level security;
 alter table public.audit_log      enable row level security;
+
+/* ======================= v2: Ad Studio, media library, AI providers (SPEC2.md) ======================= */
+-- Private bucket for ad creatives. 50 MB per file matches the Supabase free plan; if you upgrade, raise
+-- file_size_limit here AND settings.storage.max_mb (Settings > Storage) together.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', false, 52428800,
+        array['image/jpeg','image/png','image/webp','video/mp4','video/quicktime','audio/mpeg','audio/wav'])
+on conflict (id) do update
+  set public = false, allowed_mime_types = excluded.allowed_mime_types;
+
+create table if not exists public.media_assets (
+  id                uuid primary key default gen_random_uuid(),
+  kind              text not null check (kind in ('image','video','audio')),
+  path              text not null unique,                 -- object path in bucket `media`
+  mime              text not null,
+  bytes             bigint,
+  width             int,
+  height            int,
+  duration_sec      numeric(10,2),
+  source            text not null default 'upload',       -- upload | ai:<provider> | meta
+  prompt            text,
+  title             text,
+  thumb_path        text,
+  meta_image_hash   text,                                 -- after media_push_meta (image)
+  meta_image_url    text,
+  meta_video_id     text,                                 -- after media_push_meta (video)
+  meta_video_status text,                                 -- processing | ready | error
+  meta_thumb_url    text,
+  yt_video_id       text,                                 -- after yt_upload
+  created_at        timestamptz not null default now()
+);
+create index if not exists media_assets_created_idx on public.media_assets(created_at desc);
+create index if not exists media_assets_kind_idx on public.media_assets(kind, created_at desc);
+create index if not exists media_assets_meta_video_idx on public.media_assets(meta_video_id);
+
+create table if not exists public.ai_jobs (
+  id              uuid primary key default gen_random_uuid(),
+  task            text not null check (task in ('image','video','voice')),
+  provider        text not null,
+  status          text not null default 'queued' check (status in ('queued','running','done','failed')),
+  op_ref          text,                                   -- provider operation / task id
+  result_media_id uuid references public.media_assets(id) on delete set null,
+  error           text,
+  prompt          text,
+  params          jsonb,
+  credits         int not null default 0,
+  fallback_from   text,                                   -- JSON list of providers that hit quota first
+  locked_at       timestamptz,                            -- set while one request saves the result
+  updated_at      timestamptz not null default now(),
+  created_at      timestamptz not null default now()
+);
+create index if not exists ai_jobs_created_idx on public.ai_jobs(created_at desc);
+
+alter table public.ai_content add column if not exists provider text;
+alter table public.ai_content add column if not exists media_id uuid references public.media_assets(id) on delete set null;
+alter table public.ai_content drop constraint if exists ai_content_kind_check;
+alter table public.ai_content add constraint ai_content_kind_check
+  check (kind in ('lesson','quiz','video_script','post','ad_copy','poster'));
+
+alter table public.media_assets enable row level security;
+alter table public.ai_jobs      enable row level security;
