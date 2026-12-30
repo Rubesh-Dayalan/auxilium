@@ -649,6 +649,11 @@ function normalizeAi(kind: string, o: Any, platform: string): Any {
   return { platform: s(o.platform, 30).trim() || platform, caption, hashtags };
 }
 const BANNED = /chennai|egmore|\b35\+?\s*years\b|thirty[- ]five years/i;
+const ADV_LANGS = ["English", "Tamil", "Hindi", "Telugu", "Malayalam", "Kannada", "Marathi"] as const;
+const ADV_STYLE = (l: string) => l === "English"
+  ? "Use simple, friendly spoken Indian English, like a real person talking to a friend. No jargon, no hype words."
+  : `Write in casual everyday spoken ${l}, written in ${l} script — the way normal people talk at home, not formal or literary ${l}. Common English words people say anyway (interior design, course, online, phone, 3D) stay in English.`;
+const ADV_VOICE = (l: string) => `Read this aloud in ${l === "English" ? "Indian English" : l} as a warm, natural, friendly person talking to a friend — conversational, lively everyday pace, not formal, not robotic:`;
 
 /* ======================================================================================
    v2 — Ad Studio, media library, multi-provider AI (see /home/claude/admin/SPEC2.md, API_V2.md)
@@ -743,7 +748,7 @@ async function downloadBytes(url: string, provider: string, maxBytes: number, he
 const MEDIA_BUCKET = "media";
 const MEDIA_TYPES: Record<string, { exts: Record<string, string>; max_mb: number }> = {
   image: { exts: { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" }, max_mb: 30 },
-  video: { exts: { mp4: "video/mp4", mov: "video/quicktime" }, max_mb: 1024 },
+  video: { exts: { mp4: "video/mp4", mov: "video/quicktime", webm: "video/webm" }, max_mb: 1024 },
   audio: { exts: { mp3: "audio/mpeg", wav: "audio/wav" }, max_mb: 50 },
 };
 const storageMaxMb = (st: Record<string, Any>) => {
@@ -1644,7 +1649,7 @@ async function handleV2(act: string, b: Record<string, Any>): Promise<Response |
         throw tooLarge(size, lim.bytes, lim.why);
       }
       const row = {
-        kind, path, mime, bytes: size, source: "upload",
+        kind, path, mime, bytes: size, source: b.source === undefined || b.source === null || b.source === "" ? "upload" : oneOf(b.source, "source", ["upload", "studio"] as const),
         width: num(b.width, "width", { int: true, min: 1, max: 20000 }), height: num(b.height, "height", { int: true, min: 1, max: 20000 }),
         duration_sec: kind === "video" ? num(b.duration_sec, "duration_sec", { min: 0, max: 36000 }) : null,
         title: str(b.title, "title", { max: 200 }) || null,
@@ -1702,6 +1707,55 @@ async function handleV2(act: string, b: Record<string, Any>): Promise<Response |
       const vs = await metaVideoStatus(c, vid);
       await run(db().from("media_assets").update({ meta_video_status: vs.status, ...(vs.thumbnail_url ? { meta_thumb_url: vs.thumbnail_url } : {}) }).eq("meta_video_id", vid));
       return out({ video_id: vid, ...vs });
+    }
+
+    /* ---------- Ad video maker (free: no school credits; uses the school's own AI keys, e.g. Gemini's free daily quota) ---------- */
+    case "advideo_script": {
+      const st = await loadSettings();
+      const language = oneOf(b.language || "English", "language", ADV_LANGS);
+      const seconds = num(b.seconds, "seconds", { int: true, min: 15, max: 40 }) ?? 30;
+      const scenes = num(b.scenes, "scenes", { int: true, min: 3, max: 8 }) ?? 5;
+      const topic = str(b.topic, "topic", { max: 300 }) || "Join the home-study interior design course";
+      const photos = Array.isArray(b.photos) ? b.photos.slice(0, 8).map((x: unknown) => s(x, 60).replace(/[^\w ,.-]/g, " ")).filter(Boolean) : [];
+      const chain = providerChain(st, "text", b.provider);
+      const words = Math.round(seconds * (language === "English" ? 2.2 : 1.6));
+      const prompt = `Write a short video ad (a reel for Instagram, Facebook and YouTube Shorts) for ${SCHOOL_NAME}.
+Idea from the school: "${topic}".
+Facts you may use (use only these, add nothing else): home-study interior design courses, teaching since 1989; 24 topics, step by step; learn on your phone or laptop; drawing practice and a 3D studio to plan and furnish rooms; every assignment is checked and approved by a tutor; enrol at learn.ab12.in.
+${photos.length ? `The video shows these pictures in order: ${photos.join("; ")}.\n` : ""}Language: ${language}. ${ADV_STYLE(language)}
+The spoken script must be ${Math.max(20, words - 12)} to ${words} words, 4 to 7 short sentences, one idea per sentence, warm and confident. Start with a hook (a question or a bold line). End by asking people to join at learn.ab12.in.
+Return JSON exactly in this shape: {"headline": string (opening title on screen, 2-5 words), "titles": [string] (exactly ${scenes - 1} short on-screen titles, 1-4 words each, one for each picture after the first), "script": string (the spoken words), "cta": string (2-4 words, e.g. "Join today")}`;
+      const gen = await withFallback(chain, async (p) => {
+        for (let i = 0; i < 2; i++) {
+          let o: Any;
+          const txt = await aiText(st, p, prompt, AI_SYSTEM); // provider errors (quota etc.) go to withFallback
+          try { o = parseJsonLoose(txt); } catch { continue; }
+          const r = {
+            headline: s(o?.headline, 80).trim(), cta: s(o?.cta, 40).trim(), script: s(o?.script, 900).replace(/\s+/g, " ").trim(),
+            titles: (Array.isArray(o?.titles) ? o.titles : []).slice(0, scenes - 1).map((x: unknown) => s(x, 50).trim()).filter(Boolean),
+          };
+          if (r.script.length < 20 || !r.headline) continue;
+          if (BANNED.test(JSON.stringify(r)) && i === 0) continue;
+          return r;
+        }
+        throw new AppErr("provider_error", 502, "The AI did not return a usable script. Please try again.");
+      });
+      await audit("advideo_script", { language, seconds, provider: gen.provider });
+      return out({ ...gen.result, provider: gen.provider, fallback_from: gen.fallback_from });
+    }
+    case "advideo_voice": {
+      const st = await loadSettings();
+      const text = str(b.text, "text", { required: true, max: 900 }).replace(/\s+/g, " ").trim();
+      if (text.length < 5) throw bad("text is too short");
+      const language = oneOf(b.language || "English", "language", ADV_LANGS);
+      const voice = b.voice ? str(b.voice, "voice", { max: 64 }) : "";
+      if (voice && !/^[A-Za-z0-9_-]+$/.test(voice)) throw bad("voice must be a voice name");
+      const order = providerChain(st, "voice", b.provider);
+      const chain = order.includes("gemini") ? ["gemini", ...order.filter((p) => p !== "gemini")] : order; // Gemini first: it has a free tier
+      const r = await withFallback(chain, (p) => aiVoice(st, p, p === "gemini" ? `${ADV_VOICE(language)}\n${text}` : text, p === "gemini" ? voice : ""));
+      if (r.result.bytes.length > 8 * MB) throw new AppErr("provider_error", 502, "The voice file came back too large. Make the script shorter.");
+      await audit("advideo_voice", { language, chars: text.length, provider: r.provider });
+      return out({ audio_b64: b64encode(r.result.bytes), mime: r.result.mime, duration_sec: r.result.duration_sec, provider: r.provider, fallback_from: r.fallback_from });
     }
 
     /* ---------- Meta: running ads ---------- */
@@ -2203,7 +2257,7 @@ export async function handle(req: Request): Promise<Response> {
             collected_total: sumBy(pays, "amount"), due_total: sumBy(dues, "amount"),
             overdue_count: dues.filter((d) => String(d.due_date) < today).length,
           },
-          wa: { unread }, ads, credits: await creditBalance(),
+          wa: { unread, connected: !!(st.whatsapp?.token && st.whatsapp?.phone_number_id) }, ads, credits: await creditBalance(),
         });
       }
 

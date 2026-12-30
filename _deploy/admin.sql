@@ -157,7 +157,7 @@ alter table public.audit_log      enable row level security;
 -- file_size_limit here AND settings.storage.max_mb (Settings > Storage) together.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', false, 52428800,
-        array['image/jpeg','image/png','image/webp','video/mp4','video/quicktime','audio/mpeg','audio/wav'])
+        array['image/jpeg','image/png','image/webp','video/mp4','video/quicktime','video/webm','audio/mpeg','audio/wav'])
 on conflict (id) do update
   set public = false, allowed_mime_types = excluded.allowed_mime_types;
 
