@@ -79,7 +79,7 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 .ld-nav .logo{width:38px;height:38px;font-size:21px;border-radius:10px}
 .ld-nav b{font-weight:600;font-size:15px;display:block;line-height:1.2}.ld-nav small{color:var(--muted);font-size:12px}
 .ld-nav .sp{flex:1}
-.ld-login{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.ld-login{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;color:var(--ink);white-space:nowrap;flex:none}.ld-nav>div:nth-child(2){min-width:0}.ld-nav small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ld-in{max-width:1160px;margin:0 auto;padding:0 18px}
 .ld-hero{background:radial-gradient(120% 90% at 85% 0%,#4a2e1c 0%,#24170f 48%,#140e0a 100%);color:#F4EDE3;overflow:hidden}
 .ld-hero .ld-in{display:grid;gap:28px;padding-top:36px;padding-bottom:40px}
@@ -168,8 +168,8 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
  <div>
   <p class="ld-k">SINCE 1989 · EGMORE, CHENNAI</p>
   <h1>Become an interior designer. <i>Learn from home.</i></h1>
-  <p class="lead">A 4-month diploma — finish sooner at your own pace — with step-by-step lessons, draw-along videos, 1,344 homes to explore in 3D, live exams and a certificate. In English, தமிழ் or हिन्दी.</p>
-  <div class="ld-offer"><span>CHRISTMAS &amp; NEW YEAR OFFER</span><s>₹21,999</s><b>₹19,500</b><em>or 2 instalments of ₹10,000</em></div>
+  <p class="lead">A diploma you can finish in 2–3 months, at your own pace, with step-by-step lessons, draw-along videos, 1,344 homes to explore in 3D, live exams and a certificate. In English, தமிழ் or हिन्दी.</p>
+  <div class="ld-offer"><span>CHRISTMAS &amp; NEW YEAR OFFER</span><s>₹21,999</s><b>₹19,000</b><em>or 2 instalments of ₹11,000</em></div>
   <div><button class="ld-cta" type="button" data-go>Start the free 15-minute demo</button></div>
   <p class="ld-note">Sign in with Google · no payment needed · everything opens for 15 minutes</p>
 
@@ -213,9 +213,9 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 <section class="ld-sec"><div class="ld-in">
  <h2>One fee. <i>The full diploma.</i></h2>
  <div class="ld-price">
-  <div><p class="ld-k" style="color:var(--acc2)">CHRISTMAS &amp; NEW YEAR OFFER</p><p style="margin-top:10px"><s>₹21,999</s><span class="big">₹19,500</span></p><p class="inst">or pay in 2 instalments of ₹10,000</p>
+  <div><p class="ld-k" style="color:var(--acc2)">CHRISTMAS &amp; NEW YEAR OFFER</p><p style="margin-top:10px"><s>₹21,999</s><span class="big">₹19,000</span></p><p class="inst">or pay in 2 instalments of ₹11,000</p>
    <button class="ld-cta" type="button" data-go>Try it free first</button></div>
-  <ul><li>4-month diploma with a certificate — go faster if you like</li><li>All 10 units of lessons and quizzes</li><li>126 draw-along tutorials</li><li>1,344 homes to explore in 3D</li><li>Practice questions and live exams</li><li>Design assignments, marked by the school</li></ul>
+  <ul><li>Finish in 2–3 months, at your own pace, with a certificate</li><li>All 10 units of lessons and quizzes</li><li>126 draw-along tutorials</li><li>1,344 homes to explore in 3D</li><li>Practice questions and live exams</li><li>Design assignments, marked by the school</li></ul>
  </div>
 </div></section>
 <footer class="ld-foot"><div class="ld-in">
@@ -223,7 +223,7 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
  <p>Auxilium School of Interior Design · D-8 Halls Towers, 56 Halls Road, Egmore, Chennai 600008 · <a href="tel:+919962998698">+91 99629 98698</a></p>
  <p style="margin-top:8px"><a class="pl" href="privacy.html">Privacy policy</a></p>
 </div></footer>
-<div class="ld-bar" id="ldbar"><div><b>₹19,500</b>or 2 × ₹10,000 · try free first</div><button class="ld-cta" type="button" data-go>Start free demo</button></div>
+<div class="ld-bar" id="ldbar"><div><b>₹19,000</b>or 2 × ₹11,000 · try free first</div><button class="ld-cta" type="button" data-go>Start free demo</button></div>
 </div>
 <div class="iab" id="iab" hidden role="dialog" aria-modal="true" aria-labelledby="iabT"><div>
  <h3 id="iabT">Open in your browser to sign in</h3>
@@ -275,7 +275,7 @@ label{display:block;font-size:13px;font-weight:600;margin:22px 0 8px}
 <script>
 {
 const API = "https://axvqnsgxxgcweqhjiwjc.supabase.co/functions/v1/api";
-const VER = "f5aa92357a", PARTS = 1, TOTAL = 8039778;
+const COURSE = "course/", UK = "auxapp.user.v1", DK = "auxapp.dev";
 const AK = "auxilium.auth.v1", LK = "auxilium.lang.v1", PK = "auxilium.profile.v1";
 const T = {
  en:{},
@@ -309,17 +309,13 @@ async function api(action, data, ms){
 }
 const errMsg = (e) => tr({ no_code: "expired" }[e.code] || (EN[e.code] ? e.code : "fail"));
 
-/* replace this browser's course data with the saved copy from the server */
-function restore(data, uid){
-  const keep = {}; [AK, LK].forEach((k) => { const v = ls.get(k); if (v != null) keep[k] = v; });
-  const ks = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("auxilium.") === 0) ks.push(k); } } catch (e) {}
-  ks.forEach((k) => { if (!(k in keep)) ls.del(k); });
-  Object.keys(data || {}).forEach((k) => { if (k.indexOf("auxilium.") === 0 && k !== AK && typeof data[k] === "string") ls.set(k, data[k]); });
-  if (keep[LK] && !(data && data[LK])) ls.set(LK, keep[LK]);
-  pinDevice(uid);
-}
-function pinDevice(uid){ let p = {}; try { p = JSON.parse(ls.get(PK) || "{}") || {}; } catch (e) {} if (p.device !== uid) { p.device = uid; ls.set(PK, JSON.stringify(p)); } }
-
+/* the course app (/course/) keeps its Gmail account in auxapp.user.v1 on this same site, so signing in here signs you in there too */
+const jget = (k) => { try { return JSON.parse(ls.get(k) || "null"); } catch (e) { return null; } };
+function courseDevice(){ let d = jget(DK); if (!d) { d = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); ls.set(DK, JSON.stringify(d)); } return d; }
+function toCourse(u){
+  if (u && u.email) { const c = jget(UK);
+    if (!(c && c.email === u.email)) ls.set(UK, JSON.stringify({ email: u.email, name: u.name || "", picture: u.picture || "", uid: u.uid || "", since: Date.now() })); }
+  openApp(); }
 
 /* ---- metrics: anonymous visitor id kept outside the auxilium.* namespace (restore() wipes that) ---- */
 const VK = "aux_vid";
@@ -373,11 +369,9 @@ if (IAB) document.addEventListener("click", (e) => { const g = e.target.closest 
 
 /* ---- Google sign-in ---- */
 const GCID = "272085409471-u1co4rksrt85bu52t2p9l395v8u60utc.apps.googleusercontent.com";
-function signedIn(r){
-  ls.set(AK, JSON.stringify({ uid: r.uid, token: r.token, phone: r.phone, email: r.email || "", at: r.data_at || "" }));
-  restore(r.data || {}, r.uid); openApp(); }
+function signedIn(r){ ls.del(AK); toCourse(r); }
 async function onGoogle(resp){ $("eg").textContent = "";
-  try { const r = await api("google_login", { id_token: resp.credential, device: vid }); signedIn(r); }
+  try { const r = await api("google_login", { id_token: resp.credential, device: courseDevice() }); signedIn(r); }
   catch (er) { $("eg").textContent = tr("g_fail"); } }
 function gInit(){ if (!window.google || !google.accounts || !google.accounts.id || GCID.indexOf("__") === 0) return false;
   google.accounts.id.initialize({ client_id: GCID, callback: onGoogle, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true });
@@ -428,44 +422,24 @@ $("s2").onsubmit = async (e) => { e.preventDefault(); if ($("b2").disabled) retu
 $("chg").onclick = () => { $("s2").classList.add("hide"); $("s1").classList.remove("hide"); $("ph").focus(); };
 $("rs").onclick = async () => { $("e2").textContent = ""; try { await api("otp_send", { phone }); boxes.forEach((b) => b.value = ""); boxes[0].focus(); } catch (er) { $("e2").textContent = errMsg(er); } };
 
-/* ---- open the course ---- */
-async function openApp(){
-  $("login").hidden = true; $("load").classList.add("on"); $("retry").classList.add("hide"); $("lt").textContent = tr("open");
-  let got = 0; const parts = [];
-  try {
-    for (let i = 1; i <= PARTS; i++) {
-      const r = await fetch("app-" + VER + "-" + i + ".txt"); if (!r.ok) throw new Error("http " + r.status);
-      if (r.body && r.body.getReader) { const rd = r.body.getReader(), dec = new TextDecoder(); let s = "";
-        for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; s += dec.decode(value, { stream: true }); $("pb").style.width = Math.min(98, got / TOTAL * 100) + "%"; }
-        parts.push(s + dec.decode()); }
-      else { parts.push(await r.text()); $("pb").style.width = (i / PARTS * 100) + "%"; }
-    }
-  } catch (e) { $("lt").textContent = tr("loadfail"); $("retry").classList.remove("hide"); return; }
-  $("pb").style.width = "100%";
-  document.open(); document.write(parts.join("")); document.close();
-}
-/* on a computer the course opens in a phone-width column, so it looks exactly like the mobile version */
-function wide(){ return Math.min(window.innerWidth, screen.width || 9999) >= 760 && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); }
-function frameApp(html){
-  const u = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-  document.title = "Auxilium · Interior Design Course";
-  document.body.innerHTML = '<div class="dk"><aside class="dk-side"><div class="logo">A</div><b>Auxilium</b><span data-t="school">' + tr("school") + '</span><p>' + tr("tag") + '</p>'
-    + '<a class="wa" id="dkwa" href="' + $("waq").href + '" target="_blank" rel="noopener"><span data-t="waq">' + tr("waq") + '</span></a><small>learn.ab12.in</small></aside>'
-    + '<div class="dk-phone"><iframe id="appf" title="Auxilium course" src="' + u + '" allow="microphone; camera; clipboard-write; fullscreen"></iframe></div></div>';
-  document.getElementById("dkwa").addEventListener("click", () => track("wa_click", { from: "desktop" }));
+/* ---- open the course: the new course app lives at /course/ ---- */
+function openApp(){
+  $("land").hidden = true; $("login").hidden = true; $("load").classList.add("on"); $("retry").classList.add("hide"); $("lt").textContent = tr("open"); $("pb").style.width = "70%";
+  try { location.replace(COURSE); } catch (e) { location.href = COURSE; }
+  setTimeout(() => { $("lt").textContent = tr("loadfail"); $("retry").classList.remove("hide"); }, 15000);
 }
 $("retry").onclick = openApp;
 
 /* ---- start ---- */
 setLang(lang);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-(async () => {
-  let a = null; try { a = JSON.parse(ls.get(AK) || "null"); } catch (e) {}
-  if (!a || !a.uid || !a.token) { restore({}, ""); ls.del(PK); showStart(); return; }
-  try { const r = await api("sync_load", { uid: a.uid, token: a.token }, 6000);
-    if (r.data && r.data_at && r.data_at > (a.at || "")) { restore(r.data, a.uid); a.at = r.data_at; ls.set(AK, JSON.stringify(a)); } }
-  catch (e) { if (e.code === "signed_out") { ls.del(AK); restore({}, ""); ls.del(PK); showStart(); return; } }
-  pinDevice(a.uid); openApp();
+(() => {
+  const u = jget(UK);
+  if (u && u.email) { openApp(); return; }
+  /* someone signed in to the old course on this browser: carry their Gmail over so they don't sign in again */
+  const a = jget(AK); ls.del(AK);
+  if (a && a.email) { toCourse({ email: a.email, uid: a.uid }); return; }
+  showStart();
 })();
 }
 </script>

@@ -80,12 +80,13 @@ body.full .bnav{display:none}
 @media(min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .kpi{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--sh);border:1px solid rgba(231,233,239,.85);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0;min-height:44px}
 .kpi .kt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);min-width:0}
-.kpi .kt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .kt span{min-width:0;line-height:1.25;overflow-wrap:anywhere}
 .kpi .kt .ic{width:28px;height:28px;padding:6px;border-radius:9px;background:var(--acc-s);color:var(--acc2)}
 .kpi b{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi small{font-size:12px;color:var(--muted);line-height:1.3}
 .kpi.hot .kt .ic{background:var(--no-s);color:var(--no)}.kpi.good .kt .ic{background:var(--ok-s);color:var(--ok)}.kpi.blue .kt .ic{background:var(--info-s);color:var(--info)}
 @media(max-width:359px){.kpi{padding:12px}.kpi b{font-size:19px}}
+#gSum .kpi{container-type:inline-size}#gSum .kpi b{white-space:nowrap;overflow-wrap:normal;font-size:clamp(14px,12.5cqi,22px)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:13px;border:1px solid transparent;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;box-shadow:0 6px 16px rgba(232,116,59,.26);white-space:nowrap;max-width:100%}
 .btn:hover{background:#DD6A31}.btn:active{transform:translateY(1px)}
@@ -113,12 +114,13 @@ body.full .bnav{display:none}
 .seg{display:inline-flex;background:#EEF0F5;border-radius:13px;padding:3px;gap:2px;max-width:100%;overflow:hidden}
 .seg button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--ink2);white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#EEF0F5;border-radius:14px;padding:4px}
-.tabs button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:700;font-size:13.5px;color:var(--ink2);padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.tabs{display:flex;gap:4px;background:#EEF0F5;border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:700;font-size:13.5px;color:var(--ink2);padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;flex:1 1 auto}
 .tabs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
 .tabs .c{font-size:11px;background:var(--acc);color:#fff;border-radius:9px;padding:1px 6px;flex:none}
-@media(max-width:359px){.tabs button{font-size:12.5px}}
+@media(max-width:389px){.tabs{gap:2px}.tabs button{font-size:12.5px;gap:4px}}
+@media(max-width:359px){.tabs{padding:3px}.tabs button{font-size:12px;padding:0 3px;gap:3px}.tabs .c{padding:1px 5px}}
 /* pills */
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:#EEF0F5;color:var(--ink2);white-space:nowrap;line-height:1.4}
 .pill .ic{width:13px;height:13px}
@@ -192,6 +194,7 @@ a.row:hover,button.row:hover{border-color:#F3C4A6}
  .tbl.rs td.acts-c{justify-content:flex-end;padding-top:8px}
  .tbl.rs td.acts-c::before{display:none}
  .tbl.rs td.r{text-align:right}
+ .tbl.rs td.vc{align-items:center}
  .tbl.rs tfoot tr{background:#FAFBFC}
  .tbl.rs tfoot td{background:none}
  .tbl.rs td.emp,.tbl.rs td.acts-c:empty{display:none}
@@ -500,7 +503,7 @@ details.help ol{overflow-wrap:anywhere;margin:0 0 12px 20px;font-size:13.5px;col
 @media(max-width:359px){.admets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* wizard */
 .seg.plat{display:flex;width:100%}
-.seg.plat button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px}
+.seg.plat button{flex:1 1 auto;display:inline-flex;white-space:normal;text-align:center;line-height:1.2;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px}
 .seg.plat button .ic{width:18px;height:18px}
 @media(max-width:399px){.seg.plat button{font-size:12.5px;padding:0 6px;gap:4px}.seg.plat button .ic{width:16px;height:16px}}
 .wiz{padding:18px}
@@ -1445,7 +1448,7 @@ A.mods.home = async function (v) {
      ${K('#/fees', 'rupee', 'Fees this month', A.inrC(f.collected_month), `${A.inrC(f.collected_total)} collected in total`, 'good')}
      ${K('#/fees?tab=dues', 'clock', 'Dues', A.inrC(f.due_total), `${A.fmtN(f.overdue_count)} overdue`, num(f.overdue_count) ? 'hot' : '')}
      ${K('#/whatsapp', 'chat', 'Unread chats', A.fmtN(w.unread), w.connected === false ? 'Not connected' : 'Messages waiting', num(w.unread) ? 'hot' : 'blue')}
-     ${K('#/marketing', 'ads', 'Ad spend · 7 days', ad.connected ? A.inrC(ad.spend_7d) : '—', ad.connected ? `${A.fmtN(ad.leads_7d)} leads` : 'Connect Meta Ads', 'blue')}
+     ${K('#/marketing', 'ads', 'Ad spend · 7\u00a0days', ad.connected ? A.inrC(ad.spend_7d) : '—', ad.connected ? `${A.fmtN(ad.leads_7d)} leads` : 'Connect Meta Ads', 'blue')}
      ${K('#/ai', 'spark', 'AI credits', A.fmtN(o.credits), 'For lessons, quizzes and posts')}
     </div>`;
   };
@@ -1636,7 +1639,7 @@ A.mods.students = function (v, r) {
       last = A.items(res);
       $('#stCount').textContent = `${A.fmtN(last.length)} ${last.length === 1 ? 'student' : 'students'}${st ? ' · ' + st : ''}`;
       $('#stl').innerHTML = last.length ? `<div class="list">${last.map(s => `<a class="row" href="#/students/${encodeURIComponent(skey(s))}"><span class="av ${s.status === 'enrolled' ? 'g' : s.status === 'trial' ? 'b' : ''}">${esc(A.initials(s.name))}</span>
-        <span class="grow"><span class="t1">${esc(s.name || 'Unnamed student')}</span><span class="t2">${esc(A.fmtPhone(s.phone))}${s.city ? ' · ' + esc(s.city) : ''}</span><span class="meta">${A.pillStatus(s.status)}${s.plan ? `<span class="pill">${esc(s.plan)}</span>` : ''}</span></span>
+        <span class="grow"><span class="t1">${esc(s.name || 'Unnamed student')}</span><span class="t2">${esc(A.fmtPhone(s.phone))}${s.city ? ' · ' + esc(s.city) : ''}</span><span class="meta">${A.pillStatus(s.status)}${s.plan ? `<span class="pill">${esc(s.plan)}</span>` : ''}${s.enrol_requested_at && s.status !== 'enrolled' ? '<span class="pill warn">Wants to join</span>' : ''}</span></span>
         <span class="side2"><span class="money">${A.inr(s.total_paid)}</span><span class="xs muted">${num(s.total_due) ? `<span style="color:var(--no);font-weight:700">${A.inr(s.total_due)} due</span>` : 'paid'}</span></span></a>`).join('')}</div>`
         : (q || st) ? A.empty('search', 'No students match', 'Try another name, phone number or filter.') : A.empty('users', 'No students yet', 'Students appear here when they sign up in the app.');
     } catch (e) { if (!A.alive()) return; $('#stl').innerHTML = A.errBox(e, 'stR'); $('#stR') && ($('#stR').onclick = load); }
@@ -1666,7 +1669,8 @@ async function studentDetail(v, key) {
   $('#sd').innerHTML = `<div class="sdet"><section class="card prof" aria-label="Student profile"><span class="av ${s.status === 'enrolled' ? 'g' : ''}">${esc(A.initials(s.name))}</span><h1 style="font-size:22px;overflow-wrap:anywhere">${esc(s.name || 'Unnamed student')}</h1>
     <div class="subhead" style="justify-content:center">${A.pillStatus(s.status)}${s.plan ? `<span class="pill">${esc(s.plan)}</span>` : ''}</div>
     ${s.phone ? `<div class="cbtns"><a class="btn ghost" href="${A.telLink(s.phone)}">${ic('phone')}Call</a><a class="btn wa" href="${A.waLink(s.phone)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div>` : ''}
-    <dl class="kv" style="width:100%;margin-top:8px"><dt>Phone</dt><dd>${esc(A.fmtPhone(s.phone))}</dd><dt>City</dt><dd>${esc(s.city || '—')}</dd><dt>Course</dt><dd>${esc(s.course || s.plan || '—')}</dd><dt>Joined</dt><dd>${A.date(s.created_at)}</dd><dt>Total paid</dt><dd class="money">${A.inr(s.total_paid)}</dd><dt>Total due</dt><dd class="money" style="${num(s.total_due) ? 'color:var(--no)' : ''}">${A.inr(s.total_due)}</dd></dl>
+    <dl class="kv" style="width:100%;margin-top:8px"><dt>Phone</dt><dd>${esc(A.fmtPhone(s.phone))}</dd><dt>City</dt><dd>${esc(s.city || '—')}</dd><dt>Course</dt><dd>${esc(s.course || s.plan || '—')}</dd><dt>Joined</dt><dd>${A.date(s.created_at)}</dd>${s.enrol_requested_at ? `<dt>Join request</dt><dd>${A.date(s.enrol_requested_at)}${s.enrol_id ? ' · ' + esc(s.enrol_id) : ''}</dd>` : ''}${s.batch ? `<dt>Preferred start</dt><dd>${esc(s.batch)}</dd>` : ''}<dt>Total paid</dt><dd class="money">${A.inr(s.total_paid)}</dd><dt>Total due</dt><dd class="money" style="${num(s.total_due) ? 'color:var(--no)' : ''}">${A.inr(s.total_due)}</dd></dl>
+    ${s.message ? `<p class="note" style="width:100%;text-align:left;overflow-wrap:anywhere"><b>Message from the Join form:</b> ${esc(s.message)}</p>` : ''}
     ${s.notes ? `<p class="note" style="width:100%;text-align:left">${esc(s.notes)}</p>` : ''}
     <a class="btn block" href="#/fees?new=1&student=${encodeURIComponent(key)}">${ic('rupee')}Record payment</a></section>
    <div class="grid" style="gap:14px">
@@ -2089,8 +2093,8 @@ A.mods.marketing = function (v, r) {
       $('#mMeta').innerHTML = `<div class="mets six">${[['Spend', A.inr(m.spend)], ['Reach', A.nC(m.reach)], ['Clicks', A.nC(m.clicks)], ['CTR', A.pct(m.ctr)], ['Cost per click', A.inr(m.cpc)], ['Leads + chats', A.fmtN(m.leads + m.messages)]].map(x => `<div class="met"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
        <div style="margin-top:14px">${camps.length ? `<div class="card pad0" style="box-shadow:none"><table class="tbl rs"><thead><tr><th>Campaign</th><th>Status</th><th class="r">Daily budget</th><th class="r">Spend</th><th class="r">Clicks</th><th class="r">Leads + chats</th></tr></thead><tbody>
         ${camps.map(c => { const ins = metaNorm(c); const on = String(c.status || c.effective_status).toUpperCase() === 'ACTIVE'; const bud = budgetInr(c); const edit = bud != null && (c.budget_level || 'campaign') === 'campaign'; return `<tr><td class="main"><b>${esc(c.name || c.id)}</b>${c.objective ? `<span class="t2">${esc((o => o.charAt(0).toUpperCase() + o.slice(1))(String(c.objective).replace(/^OUTCOME_/, '').toLowerCase().replace(/_/g, ' ')))}</span>` : ''}</td>
-         <td data-l="Status"><span style="display:inline-flex;align-items:center;gap:4px"><button class="sw" type="button" role="switch" aria-checked="${on}" data-tog="${esc(c.id)}" aria-label="${on ? 'Pause' : 'Turn on'} ${esc(c.name || 'campaign')}"><i></i></button><span class="xs b">${on ? 'On' : 'Paused'}</span></span></td>
-         <td data-l="Daily budget" class="r"><span style="display:inline-flex;align-items:center;gap:6px;justify-content:flex-end">${edit ? `<span class="money">${A.inr(bud)}</span><button class="btn ghost sm" type="button" data-bud="${esc(c.id)}" aria-label="Change daily budget of ${esc(c.name || 'campaign')}">${ic('edit')}Edit</button>` : `<span class="xs muted" title="Change this budget in Meta Ads Manager">${c.lifetime_budget ? 'Lifetime ' + A.inr(c.lifetime_budget) + ' · edit in Ads Manager' : 'Set per ad set · edit in Ads Manager'}</span>`}</span></td>
+         <td data-l="Status" class="vc"><span style="display:inline-flex;align-items:center;gap:4px"><button class="sw" type="button" role="switch" aria-checked="${on}" data-tog="${esc(c.id)}" aria-label="${on ? 'Pause' : 'Turn on'} ${esc(c.name || 'campaign')}"><i></i></button><span class="xs b">${on ? 'On' : 'Paused'}</span></span></td>
+         <td data-l="Daily budget" class="r"><span style="display:inline-flex;align-items:center;gap:6px;justify-content:flex-end">${edit ? `<span class="money">${A.inr(bud)}</span><button class="btn ghost sm" type="button" data-bud="${esc(c.id)}" aria-label="Change daily budget of ${esc(c.name || 'campaign')}">${ic('edit')}Edit</button>` : `<span class="xs muted" style="white-space:normal;text-align:right" title="Change this budget in Meta Ads Manager">${c.lifetime_budget ? 'Lifetime ' + A.inr(c.lifetime_budget) + ' · edit in Ads Manager' : 'Set per ad set · edit in Ads Manager'}</span>`}</span></td>
          <td data-l="Spend" class="r money">${A.inr(ins.spend)}</td><td data-l="Clicks" class="r">${A.fmtN(ins.clicks)}</td><td data-l="Leads + chats" class="r">${A.fmtN(ins.leads + ins.messages)}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="muted sm">No campaigns in this ad account yet.</p>`}</div>`;
       $$('[data-tog]', $('#mMeta')).forEach(b => b.onclick = async () => {
         const c = camps.find(x => String(x.id) === b.dataset.tog); const on = b.getAttribute('aria-checked') === 'true'; const to = on ? 'PAUSED' : 'ACTIVE';
@@ -2112,7 +2116,7 @@ A.mods.marketing = function (v, r) {
       $('#mGads').innerHTML = `<div class="mets six">${[['Spend', A.inr(cost)], ['Impressions', A.nC(t.impressions)], ['Clicks', A.nC(t.clicks)], ['Cost per click', A.inr(t.cpc)], ['CTR', A.pct(t.ctr)], ['Conversions', A.fmtN(pick(t, 'conversions'), 1)]].map(x => `<div class="met"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
        <div style="margin-top:14px">${camps.length ? `<div class="card pad0" style="box-shadow:none"><table class="tbl rs"><thead><tr><th>Campaign</th><th>Status</th><th class="r">Spend</th><th class="r">Impressions</th><th class="r">Clicks</th></tr></thead><tbody>
         ${camps.map(c => { const on = String(c.status).toUpperCase() === 'ENABLED' || String(c.status).toUpperCase() === 'ACTIVE'; const cc = num(pick(c, 'cost', 'spend')) || (c.cost_micros ? num(c.cost_micros) / 1e6 : 0); return `<tr><td class="main"><b>${esc(c.name || c.id)}</b>${c.type ? `<span class="t2">${esc(String(c.type).toLowerCase())}</span>` : ''}</td>
-         <td data-l="Status"><span style="display:inline-flex;align-items:center;gap:4px"><button class="sw" type="button" role="switch" aria-checked="${on}" data-gtog="${esc(c.id)}" aria-label="${on ? 'Pause' : 'Turn on'} ${esc(c.name || 'campaign')}"><i></i></button><span class="xs b">${on ? 'On' : 'Paused'}</span></span></td>
+         <td data-l="Status" class="vc"><span style="display:inline-flex;align-items:center;gap:4px"><button class="sw" type="button" role="switch" aria-checked="${on}" data-gtog="${esc(c.id)}" aria-label="${on ? 'Pause' : 'Turn on'} ${esc(c.name || 'campaign')}"><i></i></button><span class="xs b">${on ? 'On' : 'Paused'}</span></span></td>
          <td data-l="Spend" class="r money">${A.inr(cc)}</td><td data-l="Impressions" class="r">${A.fmtN(c.impressions)}</td><td data-l="Clicks" class="r">${A.fmtN(c.clicks)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted sm">No YouTube campaigns yet.</p>'}</div>`;
       $$('[data-gtog]', $('#mGads')).forEach(b => b.onclick = async () => {
         const c = camps.find(x => String(x.id) === b.dataset.gtog); const on = b.getAttribute('aria-checked') === 'true';
@@ -2837,21 +2841,21 @@ MK.media = function (box) {
     if (!vis.length) { g.innerHTML = A.empty('photo', filter === 'video' ? 'No videos yet' : 'No images yet', 'Upload one or create it with AI.'); return; }
     g.innerHTML = `<div class="mgrid">${vis.map(x => {
       const onMeta = x.kind === 'image' ? !!x.meta_image_hash : !!x.meta_video_id;
-      return `<article class="mcard" aria-label="${esc(x.title)}"><button type="button" class="mt" data-mv="${esc(x.id)}" aria-label="Preview ${esc(x.title)}">${A.mediaThumb(x, '')}${x.kind === 'video' ? `<span class="vb">${ic('play')}${x.duration_sec ? A.dur(x.duration_sec) : 'Video'}</span>` : ''}</button>
+      return `<article class="mcard" aria-label="${esc(x.title)}"><button type="button" class="mt" data-mv="${esc(x.id)}" aria-label="${x.kind === 'audio' ? 'Play' : 'Preview'} ${esc(x.title)}">${x.kind === 'audio' ? `<span class="mph">${ic('mic')}</span>` : A.mediaThumb(x, '')}${x.kind === 'video' ? `<span class="vb">${ic('play')}${x.duration_sec ? A.dur(x.duration_sec) : 'Video'}</span>` : ''}</button>
        <div class="mb"><span class="mn">${esc(x.title)}</span><span class="ms">${esc(A.srcLabel(x.source))} · ${x.width && x.height ? x.width + '×' + x.height + ' · ' : ''}${A.bytes(x.bytes)}</span>
         <span class="ms">${A.ago(x.created_at)}</span>${onMeta ? `<span class="ms okt">${ic('check')}On Meta</span>` : ''}</div>
-       <div class="mact"><a class="btn sm" href="#/marketing?tab=create&media=${encodeURIComponent(x.id)}">${ic('mega')}Use in an ad</a><button class="icbtn" type="button" data-mmore="${esc(x.id)}" aria-label="More for ${esc(x.title)}" aria-haspopup="dialog">${ic('more')}</button></div></article>`; }).join('')}</div>`;
+       <div class="mact">${x.kind !== 'audio' ? `<a class="btn sm" href="#/marketing?tab=create&media=${encodeURIComponent(x.id)}">${ic('mega')}Use in an ad</a>` : ''}<button class="icbtn" type="button" data-mmore="${esc(x.id)}" aria-label="More for ${esc(x.title)}" aria-haspopup="dialog">${ic('more')}</button></div></article>`; }).join('')}</div>`;
     $$('[data-mv]', g).forEach(b => b.onclick = () => { const x = items.find(y => String(y.id) === b.dataset.mv); A.playMedia({ kind: x.kind, url: x.url, poster: x.thumb, title: x.title, sub: A.srcLabel(x.source) + (x.prompt ? ' · ' + x.prompt : '') }); });
     $$('[data-mmore]', g).forEach(b => b.onclick = () => more(items.find(y => String(y.id) === b.dataset.mmore)));
   };
   function more(x) {
     const onMeta = x.kind === 'image' ? !!x.meta_image_hash : !!x.meta_video_id;
     const m = A.modal(`<div class="ch"><h2 id="%ID%" class="clip1">${esc(x.title)}</h2><button class="icbtn" type="button" data-x aria-label="Close">${ic('x')}</button></div>
-      <dl class="kv" style="margin-top:12px"><dt>Type</dt><dd>${x.kind === 'video' ? 'Video' : 'Image'}${x.duration_sec ? ' · ' + A.dur(x.duration_sec) : ''}</dd><dt>Size</dt><dd>${x.width && x.height ? x.width + ' × ' + x.height + ' · ' : ''}${A.bytes(x.bytes)}</dd><dt>Source</dt><dd>${esc(A.srcLabel(x.source))}</dd><dt>Added</dt><dd>${A.dt(x.created_at)}</dd>${x.prompt ? `<dt>Prompt</dt><dd>${esc(x.prompt)}</dd>` : ''}<dt>On Meta</dt><dd>${onMeta ? 'Uploaded to your ad account' : 'Not yet'}</dd></dl>
-      <div class="sheetacts"><button class="btn ghost block" type="button" data-push ${onMeta ? 'disabled' : ''}>${ic('fb')}${onMeta ? 'Already on Meta' : 'Send to Meta ad account'}</button>${x.kind === 'video' ? `<a class="btn ghost block" href="#/marketing?tab=create&yt=1&media=${encodeURIComponent(x.id)}">${ic('yt')}Use for a YouTube ad</a>` : ''}${x.url ? `<a class="btn ghost block" href="${esc(x.url)}" target="_blank" rel="noopener" download>${ic('dl')}Download</a>` : ''}<button class="btn no block" type="button" data-del>${ic('trash')}Delete</button></div><div class="tres" aria-live="polite"></div>`, { focus: '[data-x]' });
+      <dl class="kv" style="margin-top:12px"><dt>Type</dt><dd>${x.kind === 'video' ? 'Video' : x.kind === 'audio' ? 'Voiceover' : 'Image'}${x.duration_sec ? ' · ' + A.dur(x.duration_sec) : ''}</dd><dt>Size</dt><dd>${x.width && x.height ? x.width + ' × ' + x.height + ' · ' : ''}${A.bytes(x.bytes)}</dd><dt>Source</dt><dd>${esc(A.srcLabel(x.source))}</dd><dt>Added</dt><dd>${A.dt(x.created_at)}</dd>${x.prompt ? `<dt>Prompt</dt><dd>${esc(x.prompt)}</dd>` : ''}${x.kind !== 'audio' ? `<dt>On Meta</dt><dd>${onMeta ? 'Uploaded to your ad account' : 'Not yet'}</dd>` : ''}</dl>
+      <div class="sheetacts">${x.kind !== 'audio' ? `<button class="btn ghost block" type="button" data-push ${onMeta ? 'disabled' : ''}>${ic('fb')}${onMeta ? 'Already on Meta' : 'Send to Meta ad account'}</button>` : ''}${x.kind === 'video' ? `<a class="btn ghost block" href="#/marketing?tab=create&yt=1&media=${encodeURIComponent(x.id)}">${ic('yt')}Use for a YouTube ad</a>` : ''}${x.url ? `<a class="btn ghost block" href="${esc(x.url)}" target="_blank" rel="noopener" download>${ic('dl')}Download</a>` : ''}<button class="btn no block" type="button" data-del>${ic('trash')}Delete</button></div><div class="tres" aria-live="polite"></div>`, { focus: '[data-x]' });
     const d = m.dlg; $('[data-x]', d).onclick = () => m.close();
     $$('a', d).forEach(a => a.addEventListener('click', () => { if (!a.target) m.close(); }));
-    $('[data-push]', d).onclick = async () => {
+    if ($('[data-push]', d)) $('[data-push]', d).onclick = async () => {
       const b = $('[data-push]', d); A.busy(b, true);
       try {
         const r = await A.api('media_push_meta', { id: x.id });
@@ -2901,7 +2905,7 @@ MK.create = function (box, ctx) {
   const go = () => yt ? ytWizard($('#crBody'), ctx, mid) : metaWizard($('#crBody'), D, ctx);
   if (mid && !yt) {
     $('#crBody').innerHTML = A.skel(2, 80);
-    A.api('media_get', { id: mid }).then(r => { if (!A.alive() || !$('#crBody')) return; D.media = A.mediaNorm(r.item || r.media || r); if (!D.media.url && r.url) D.media.url = r.url; if (D.media.kind === 'video' && !D.media.thumb && r.thumb_url) D.media.thumb = r.thumb_url; A.toast((D.media.kind === 'video' ? 'Video' : 'Image') + ' added to your ad'); history.replaceState(null, '', '#/marketing?tab=create'); go(); })
+    A.api('media_get', { id: mid }).then(r => { if (!A.alive() || !$('#crBody')) return; const md = A.mediaNorm(r.item || r.media || r); if (md.kind !== 'image' && md.kind !== 'video') { A.toast('Only a photo or video can be used in an ad.', 'no'); history.replaceState(null, '', '#/marketing?tab=create'); return go(); } D.media = md; if (!D.media.url && r.url) D.media.url = r.url; if (D.media.kind === 'video' && !D.media.thumb && r.thumb_url) D.media.thumb = r.thumb_url; A.toast((D.media.kind === 'video' ? 'Video' : 'Image') + ' added to your ad'); history.replaceState(null, '', '#/marketing?tab=create'); go(); })
       .catch(e => { if (A.alive() && $('#crBody')) { A.toastErr(e); go(); } });
   } else go();
 };
